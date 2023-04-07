@@ -11,7 +11,7 @@ import com.farsunset.cim.sdk.android.constant.CIMConstant;
  */
 public interface CIMCompatConstant extends CIMConstant {
     interface Status {
-        //发送回复成功响应
+        // 发送回复成功响应
         String REPLY_CODE_SUCCEED = "200";
     }
 }
