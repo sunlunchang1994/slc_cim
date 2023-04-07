@@ -13,4 +13,5 @@ repositories {
 dependencies {
     api fileTree(dir: "libs", include: ["*.jar", "*.aar"])
     api project(':android_sdk')
+    compileOnly project(':dummy_android')
 }
