@@ -1,5 +1,5 @@
 plugins {
-    id 'java'
+    id 'java-library'
 }
 
 group 'android.slc.cim'
@@ -10,7 +10,6 @@ repositories {
     maven { url "https://maven.aliyun.com/repository/public" }
 }
 dependencies {
-    implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
-    runtimeOnly fileTree(dir: "libs", include: ["*.jar", "*.aar"])
+    api fileTree(dir: "libs", include: ["*.jar", "*.aar"])
     compileOnly project(':dummy_android')
 }

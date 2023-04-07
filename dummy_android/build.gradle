@@ -1,5 +1,5 @@
 plugins {
-    id 'java'
+    id 'java-library'
 }
 
 group 'android.slc.cim'
@@ -11,7 +11,7 @@ repositories {
 }
 
 dependencies {
-    implementation "io.reactivex.rxjava2:rxjava:$rxjava"
-    implementation "io.reactivex.rxjava2:rxjavafx:$rxjavaFx"
-    implementation "org.apache.commons:commons-lang3:$commonsLang3"
+    api "io.reactivex.rxjava2:rxjava:$rxjava"
+    api "io.reactivex.rxjava2:rxjavafx:$rxjavaFx"
+    api "org.apache.commons:commons-lang3:$commonsLang3"
 }

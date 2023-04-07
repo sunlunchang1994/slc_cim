@@ -1,5 +1,5 @@
 plugins {
-    id 'java'
+    id 'java-library'
 }
 
 group 'android.slc.cim'
@@ -11,12 +11,12 @@ repositories {
 }
 
 dependencies {
-    runtimeOnly fileTree(dir: "libs", include: ["*.jar", "*.aar"])
-    implementation "io.netty:netty-all:$netty"
-    implementation "com.google.protobuf:protobuf-java:$protobufJava"
-    implementation "com.google.code.gson:gson:$gson"
-    implementation "org.apache.commons:commons-lang3:$commonsLang3"
-    implementation "org.apache.commons:commons-collections4:$commonsCollections4"
-    implementation "cn.hutool:hutool-all:$hutoolAll"
-    implementation "ch.qos.logback:logback-classic:$logback"
+    api fileTree(dir: "libs", include: ["*.jar", "*.aar"])
+    api "io.netty:netty-all:$netty"
+    api "com.google.protobuf:protobuf-java:$protobufJava"
+    api "com.google.code.gson:gson:$gson"
+    api "org.apache.commons:commons-lang3:$commonsLang3"
+    api "org.apache.commons:commons-collections4:$commonsCollections4"
+    api "cn.hutool:hutool-all:$hutoolAll"
+    api "ch.qos.logback:logback-classic:$logback"
 }
