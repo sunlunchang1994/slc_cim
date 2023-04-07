@@ -10,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @date 2022/03/30 下午 4:19
  */
 public class PackageManager {
-    private Map<String, PackageInfo> packageInfoMap = new ConcurrentHashMap<>();
+    private final Map<String, PackageInfo> packageInfoMap = new ConcurrentHashMap<>();
 
     public PackageManager() {
     }
