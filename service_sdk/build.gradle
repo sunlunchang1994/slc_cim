@@ -1,0 +1,18 @@
+plugins {
+    id 'java-library'
+}
+
+group 'android.slc.cim'
+version '1.0-SNAPSHOT'
+
+repositories {
+    maven { url "https://maven.aliyun.com/repository/google" }
+    maven { url "https://maven.aliyun.com/repository/public" }
+}
+
+dependencies {
+    api fileTree(dir: "libs", include: ["*.jar", "*.aar"])
+    api "io.netty:netty-all:$netty"
+    api "ch.qos.logback:logback-classic:$logback"
+    api "com.google.protobuf:protobuf-java:$protobufJava"
+}
