@@ -8,14 +8,13 @@ import android.content.impl.SharedPreferencesImpl;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
-import com.farsunset.cim.sdk.android.CIMPushService;
-import com.farsunset.cim.sdk.android.constant.CIMConstant;
-import com.farsunset.cim.sdk.android.model.SentBody;
 import io.reactivex.Scheduler;
 import io.reactivex.rxjavafx.schedulers.JavaFxScheduler;
-import org.apache.commons.lang3.StringUtils;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -26,9 +25,9 @@ public class VirtualAndroidUtils {
     private static final Map<String, ContentResolver> contentResolverMap = new ConcurrentHashMap<>();
     private static final Map<String, SharedPreferences> sharedPreferences = new ConcurrentHashMap<>();
     private static final Map<String, Service> serviceMap = new ConcurrentHashMap<>();
-    private static final List<BroadcastReceiver> broadcastReceiverList =
-            Collections.synchronizedList(new ArrayList<>());
+    private static final List<BroadcastReceiver> broadcastReceiverList = Collections.synchronizedList(new ArrayList<>());
     private static Context applicationContext;
+    private static ContextIntercept contextIntercept;
 
     public final static Scheduler javaFxScheduler;
 
@@ -68,7 +67,6 @@ public class VirtualAndroidUtils {
         return sharedPreferences.computeIfAbsent(key, k -> new SharedPreferencesImpl());
     }
 
-
     public static void startService(Context context, Intent intent) {
         javaFxScheduler.scheduleDirect(new Runnable() {
             @Override
@@ -81,7 +79,7 @@ public class VirtualAndroidUtils {
                         serviceMap.put(intent.getComponent().getClassName(), service);
                         service.onCreate();
                     }
-                    interceptSendBindMessage(service, intent);
+                    onInterceptContext(service, intent);
                     service.onStartCommand(intent, 0, 0);
                 } catch (IllegalAccessException | InstantiationException | ClassNotFoundException e) {
 
@@ -141,13 +139,37 @@ public class VirtualAndroidUtils {
         target.setPackageManager(src.getPackageManager());
     }
 
+    public static void setContextIntercept(ContextIntercept contextIntercept) {
+        VirtualAndroidUtils.contextIntercept = contextIntercept;
+    }
+
+    public static ContextIntercept getContextIntercept() {
+        return contextIntercept;
+    }
+
+    /**
+     * 上下文环境拦截器
+     */
+    public interface ContextIntercept {
+        void onIntercept(Context context, Intent intent);
+    }
+
     /**
      * 拦截CIMPushService的绑定方法更改设备类型
      *
-     * @param service
+     * @param context
      * @param intent
      */
-    private static void interceptSendBindMessage(Service service, Intent intent) {
+    private static void onInterceptContext(Context context, Intent intent) {
+        if (getContextIntercept() != null) {
+            getContextIntercept().onIntercept(context, intent);
+        }
+    }
+
+    /*private static void interceptSendBindMessage(Context context, Intent intent) {
+        if(getContextIntercept()!=null){
+            getContextIntercept().onIntercept(context,intent);
+        }
         if (service instanceof CIMPushService) {
             if (StringUtils.equals("ACTION_SEND_REQUEST_BODY", intent.getAction())) {
                 SentBody sentBody = (SentBody) intent.getSerializableExtra("KEY_SEND_BODY");
@@ -162,5 +184,5 @@ public class VirtualAndroidUtils {
 
             }
         }
-    }
+    }*/
 }
