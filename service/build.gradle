@@ -6,12 +6,12 @@ group 'android.slc.cim'
 version '1.0-SNAPSHOT'
 
 repositories {
-    maven { url "https://maven.aliyun.com/nexus/content/repositories/google" }
-    maven { url "https://maven.aliyun.com/nexus/content/groups/public" }
+    maven { url "https://maven.aliyun.com/repository/google" }
+    maven { url "https://maven.aliyun.com/repository/public" }
 }
 
 dependencies {
-    implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
+    runtimeOnly fileTree(dir: "libs", include: ["*.jar", "*.aar"])
     implementation "io.netty:netty-all:$netty"
     implementation "com.google.protobuf:protobuf-java:$protobufJava"
     implementation "com.google.code.gson:gson:$gson"
