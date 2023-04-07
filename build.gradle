@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+group 'android.slc.cim'
+version '1.0-SNAPSHOT'
+
+repositories {
+    maven { url "https://maven.aliyun.com/nexus/content/repositories/google" }
+    maven { url "https://maven.aliyun.com/nexus/content/groups/public" }
+}
+
+ext {
+    // Sdk and tools
+    // Support library and architecture components support minSdk 14 and above.
+    versionCode = 7
+    versionName = "4.0.7"
+
+    // App dependencies
+    rxjava = '2.2.19'
+    rxjavaFx = '2.2.2'
+    gson = '2.8.6'
+    commonsCollections4 = '4.1'
+    commonsLang3 = '3.10'
+    protobufLite = '3.0.1'
+    protobufJava = '3.17.0'
+    netty = '4.1.65.Final'
+    commonsIo = '2.11.0'
+    commonsFileupload = '1.4'
+    hutoolAll = '5.7.22'
+    logback = '1.1.2'
+}
