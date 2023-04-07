@@ -9,7 +9,8 @@ repositories {
     maven { url "https://maven.aliyun.com/repository/google" }
     maven { url "https://maven.aliyun.com/repository/public" }
 }
+
 dependencies {
     api fileTree(dir: "libs", include: ["*.jar", "*.aar"])
-    compileOnly project(':dummy_android')
+    api project(':android_sdk')
 }

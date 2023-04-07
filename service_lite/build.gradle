@@ -12,11 +12,8 @@ repositories {
 
 dependencies {
     api fileTree(dir: "libs", include: ["*.jar", "*.aar"])
-    api "io.netty:netty-all:$netty"
-    api "com.google.protobuf:protobuf-java:$protobufJava"
     api "com.google.code.gson:gson:$gson"
-
     api "io.reactivex.rxjava2:rxjava:$rxjava"
-
+    api project(':service_sdk')
     compileOnly project(':dummy_android')
 }

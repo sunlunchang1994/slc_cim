@@ -11,10 +11,12 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/android_sdk" />
             <option value="$PROJECT_DIR$/client" />
             <option value="$PROJECT_DIR$/dummy_android" />
             <option value="$PROJECT_DIR$/service" />
             <option value="$PROJECT_DIR$/service_lite" />
+            <option value="$PROJECT_DIR$/service_sdk" />
           </set>
         </option>
       </GradleProjectSettings>

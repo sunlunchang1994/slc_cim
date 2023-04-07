@@ -3,4 +3,6 @@ include 'dummy_android'
 include 'service_lite'
 include 'client'
 include 'service'
+include 'android_sdk'
+include 'service_sdk'
 
