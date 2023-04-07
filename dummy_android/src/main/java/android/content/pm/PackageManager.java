@@ -19,8 +19,11 @@ public class PackageManager {
         packageInfoMap.put(packageName, packageInfo);
     }
 
-    public PackageInfo getPackageInfo(String packageName, int flags) {
-        return packageInfoMap.get(packageName);
+    public PackageInfo getPackageInfo(String packageName, int flags) throws NameNotFoundException {
+        if (packageInfoMap.containsKey(packageName)) {
+            return packageInfoMap.get(packageName);
+        }
+        throw new NameNotFoundException("");
     }
 
     public static class NameNotFoundException extends AndroidException {
