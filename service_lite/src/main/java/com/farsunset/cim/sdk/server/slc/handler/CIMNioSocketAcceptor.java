@@ -21,8 +21,6 @@
  */
 package com.farsunset.cim.sdk.server.slc.handler;
 
-import android.util.Log;
-
 import com.farsunset.cim.sdk.server.coder.AppMessageDecoder;
 import com.farsunset.cim.sdk.server.coder.AppMessageEncoder;
 import com.farsunset.cim.sdk.server.coder.WebMessageDecoder;
@@ -59,10 +57,13 @@ import io.netty.handler.stream.ChunkedWriteHandler;
 import io.netty.handler.timeout.IdleState;
 import io.netty.handler.timeout.IdleStateEvent;
 import io.netty.handler.timeout.IdleStateHandler;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Sharable
+@Deprecated
 public class CIMNioSocketAcceptor extends SimpleChannelInboundHandler<SentBody> {
-    private static final String TAG = "CIMNioSocketAcceptor";
+    protected static final Logger LOGGER = LoggerFactory.getLogger(CIMNioSocketAcceptor2.class);
     private static final int PONG_TIME_OUT_COUNT = 3;
     private final ThreadFactory bossThreadFactory;
     private final ThreadFactory workerThreadFactory;
@@ -200,7 +201,7 @@ public class CIMNioSocketAcceptor extends SimpleChannelInboundHandler<SentBody> 
                     "*                                                                                   *\n" +
                     "*                                                                                   *\n" +
                     "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
-            Log.i(TAG, logBanner.replaceAll("%s", appPort.toString()));
+            LOGGER.info(logBanner, appPort);
         });
         channelFuture.channel().closeFuture().addListener(future -> this.destroy(appBossGroup, appWorkerGroup));
     }
@@ -248,7 +249,7 @@ public class CIMNioSocketAcceptor extends SimpleChannelInboundHandler<SentBody> 
                     "*                                                                                   *\n" +
                     "*                                                                                   *\n" +
                     "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
-            Log.i(TAG, logBanner.replaceAll("%s", webPort.toString()));
+            LOGGER.info(logBanner, webPort);
         });
         channelFuture.channel().closeFuture().addListener(future -> this.destroy(webBossGroup, webWorkerGroup));
     }
@@ -325,13 +326,13 @@ public class CIMNioSocketAcceptor extends SimpleChannelInboundHandler<SentBody> 
         Integer pingCount = ctx.channel().attr(ChannelAttr.PING_COUNT).get();
         if (idleEvent.state() == IdleState.READER_IDLE && pingCount != null && pingCount >= PONG_TIME_OUT_COUNT) {
             ctx.close();
-            Log.i(TAG, ctx.channel().toString() + " pong timeout.");
+            LOGGER.info("{} pong timeout.", ctx.channel());
         }
     }
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
-        Log.i(TAG, cause.toString());
+        LOGGER.warn("EXCEPTION", cause);
     }
 
 

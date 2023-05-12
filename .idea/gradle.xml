@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
   <component name="GradleSettings">
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
@@ -15,6 +16,7 @@
             <option value="$PROJECT_DIR$/client" />
             <option value="$PROJECT_DIR$/dummy_android" />
             <option value="$PROJECT_DIR$/service" />
+            <option value="$PROJECT_DIR$/service_compat" />
             <option value="$PROJECT_DIR$/service_lite" />
             <option value="$PROJECT_DIR$/service_sdk" />
           </set>

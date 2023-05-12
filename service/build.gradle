@@ -12,9 +12,5 @@ repositories {
 
 dependencies {
     api fileTree(dir: "libs", include: ["*.jar", "*.aar"])
-    api "com.google.code.gson:gson:$gson"
-    api "org.apache.commons:commons-lang3:$commonsLang3"
-    api "org.apache.commons:commons-collections4:$commonsCollections4"
-    api "cn.hutool:hutool-all:$hutoolAll"
-    api project(':service_sdk')
+    api project(':service_compat')
 }

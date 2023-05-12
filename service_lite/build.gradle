@@ -12,8 +12,5 @@ repositories {
 
 dependencies {
     api fileTree(dir: "libs", include: ["*.jar", "*.aar"])
-    api "com.google.code.gson:gson:$gson"
-    api "io.reactivex.rxjava2:rxjava:$rxjava"
-    api project(':service_sdk')
-    compileOnly project(':dummy_android')
+    api project(':service_compat')
 }
