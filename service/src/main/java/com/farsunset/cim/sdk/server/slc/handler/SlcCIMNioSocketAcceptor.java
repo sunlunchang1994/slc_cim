@@ -52,15 +52,6 @@ public class SlcCIMNioSocketAcceptor extends CIMNioSocketAcceptor2 {
     private final Map<String, ChannelHandler> appChannelHandlerMapByDeAfter;
     private final Map<String, ChannelHandler> webChannelHandlerMapByDeBefore;
     private final Map<String, ChannelHandler> webChannelHandlerMapByDeAfter;
-    /**
-     * 读空闲时间(秒)
-     */
-    public final Duration writeIdle = Duration.ofSeconds(45);
-
-    /**
-     * 写接空闲时间(秒)
-     */
-    public final Duration readIdle = Duration.ofSeconds(60);
 
     public SlcCIMNioSocketAcceptor(SlcBuilder builder) {
         super(builder);

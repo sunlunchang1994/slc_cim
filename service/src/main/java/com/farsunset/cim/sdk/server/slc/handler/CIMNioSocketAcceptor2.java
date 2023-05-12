@@ -109,16 +109,6 @@ public class CIMNioSocketAcceptor2 extends SimpleChannelInboundHandler<SentBody>
 		return "nio-worker-";
 	}
 
-	protected void createWebEventGroup(){
-		if (isLinuxSystem()){
-			webBossGroup = new EpollEventLoopGroup(bossThreadFactory);
-			webWorkerGroup = new EpollEventLoopGroup(workerThreadFactory);
-		}else {
-			webBossGroup = new NioEventLoopGroup(bossThreadFactory);
-			webWorkerGroup = new NioEventLoopGroup(workerThreadFactory);
-		}
-	}
-
 	protected void createAppEventGroup(){
 		if (isLinuxSystem()){
 			appBossGroup = new EpollEventLoopGroup(bossThreadFactory);
@@ -126,6 +116,16 @@ public class CIMNioSocketAcceptor2 extends SimpleChannelInboundHandler<SentBody>
 		}else {
 			appBossGroup = new NioEventLoopGroup(bossThreadFactory);
 			appWorkerGroup = new NioEventLoopGroup(workerThreadFactory);
+		}
+	}
+
+	protected void createWebEventGroup(){
+		if (isLinuxSystem()){
+			webBossGroup = new EpollEventLoopGroup(bossThreadFactory);
+			webWorkerGroup = new EpollEventLoopGroup(workerThreadFactory);
+		}else {
+			webBossGroup = new NioEventLoopGroup(bossThreadFactory);
+			webWorkerGroup = new NioEventLoopGroup(workerThreadFactory);
 		}
 	}
 
@@ -316,6 +316,11 @@ public class CIMNioSocketAcceptor2 extends SimpleChannelInboundHandler<SentBody>
 		return webWorkerGroup;
 	}
 
+	protected boolean isLinuxSystem(){
+		String osName = System.getProperty("os.name").toLowerCase();
+		return osName.contains("linux");
+	}
+
 	public static class Builder{
 
 		private Integer appPort;
@@ -346,9 +351,5 @@ public class CIMNioSocketAcceptor2 extends SimpleChannelInboundHandler<SentBody>
 
 	}
 
-	protected boolean isLinuxSystem(){
-		String osName = System.getProperty("os.name").toLowerCase();
-		return osName.contains("linux");
-	}
 
 }

@@ -107,16 +107,15 @@ public class CIMNioSocketAcceptor2 extends SimpleChannelInboundHandler<SentBody>
         return "nio-worker-";
     }
 
-    protected void createWebEventGroup() {
-        webBossGroup = new NioEventLoopGroup(bossThreadFactory);
-        webWorkerGroup = new NioEventLoopGroup(workerThreadFactory);
-    }
-
     protected void createAppEventGroup() {
         appBossGroup = new NioEventLoopGroup(bossThreadFactory);
         appWorkerGroup = new NioEventLoopGroup(workerThreadFactory);
     }
 
+    protected void createWebEventGroup() {
+        webBossGroup = new NioEventLoopGroup(bossThreadFactory);
+        webWorkerGroup = new NioEventLoopGroup(workerThreadFactory);
+    }
 
     public void bind() {
 
