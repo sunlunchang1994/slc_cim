@@ -13,8 +13,8 @@ repositories {
 ext {
     // Sdk and tools
     // Support library and architecture components support minSdk 14 and above.
-    versionCode = 4075
-    versionName = "4.0.7.5"
+    versionCode = 4077
+    versionName = "4.0.7.7"
 
     // App dependencies
     rxjava = '2.2.19'

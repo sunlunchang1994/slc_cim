@@ -46,7 +46,6 @@ import io.netty.handler.timeout.IdleStateEvent;
 import io.netty.handler.timeout.IdleStateHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import sun.rmi.runtime.Log;
 
 import java.time.Duration;
 import java.util.concurrent.ThreadFactory;
@@ -54,278 +53,292 @@ import java.util.concurrent.TimeUnit;
 
 @Sharable
 public class CIMNioSocketAcceptor2 extends SimpleChannelInboundHandler<SentBody> {
-	protected static final Logger LOGGER = LoggerFactory.getLogger(CIMNioSocketAcceptor2.class);
+    protected static final Logger LOGGER = LoggerFactory.getLogger(CIMNioSocketAcceptor2.class);
 
     private static final int PONG_TIME_OUT_COUNT = 3;
-	private final ThreadFactory bossThreadFactory;
-	private final ThreadFactory workerThreadFactory;
+    private final ThreadFactory bossThreadFactory;
+    private final ThreadFactory workerThreadFactory;
 
-	private EventLoopGroup appBossGroup;
-	private EventLoopGroup appWorkerGroup;
+    private EventLoopGroup appBossGroup;
+    private EventLoopGroup appWorkerGroup;
 
-	private EventLoopGroup webBossGroup;
-	private EventLoopGroup webWorkerGroup;
+    private EventLoopGroup webBossGroup;
+    private EventLoopGroup webWorkerGroup;
 
-	protected final Integer appPort;
-	protected final Integer webPort;
-	protected final CIMRequestHandler outerRequestHandler;
+    protected final Integer appPort;
+    protected final Integer webPort;
+    protected final CIMRequestHandler outerRequestHandler;
 
-	protected final ChannelHandler loggingHandler = new LoggingHandler();
+    protected final ChannelHandler loggingHandler = new LoggingHandler();
 
-	/**
-	 *  读空闲时间(秒)
-	 */
-	public final Duration writeIdle = Duration.ofSeconds(45);
+    /**
+     * 读空闲时间(秒)
+     */
+    public final Duration writeIdle = Duration.ofSeconds(45);
 
-	/**
-	 *  写接空闲时间(秒)
-	 */
-	public final Duration readIdle = Duration.ofSeconds(60);
+    /**
+     * 写接空闲时间(秒)
+     */
+    public final Duration readIdle = Duration.ofSeconds(60);
 
-	public CIMNioSocketAcceptor2(Builder builder){
-		this.webPort = builder.webPort;
-		this.appPort = builder.appPort;
-		this.outerRequestHandler = builder.outerRequestHandler;
+    public CIMNioSocketAcceptor2(Builder builder) {
+        this.webPort = builder.webPort;
+        this.appPort = builder.appPort;
+        this.outerRequestHandler = builder.outerRequestHandler;
 
-		bossThreadFactory = r -> {
-			Thread thread = new Thread(r);
-			thread.setName("nio-boss-");
-			return thread;
-		};
-		workerThreadFactory = r -> {
-			Thread thread = new Thread(r);
-			thread.setName("nio-worker-");
-			return thread;
-		};
+        bossThreadFactory = r -> {
+            Thread thread = new Thread(r);
+            thread.setName(getBossThreadName());
+            return thread;
+        };
+        workerThreadFactory = r -> {
+            Thread thread = new Thread(r);
+            thread.setName(getWorkerThreadName());
+            return thread;
+        };
 
-	}
+    }
 
-	protected void createWebEventGroup() {
-		webBossGroup = new NioEventLoopGroup(bossThreadFactory);
-		webWorkerGroup = new NioEventLoopGroup(workerThreadFactory);
-	}
+    protected String getBossThreadName() {
+        return "nio-boss-";
+    }
 
-	protected void createAppEventGroup() {
-		appBossGroup = new NioEventLoopGroup(bossThreadFactory);
-		appWorkerGroup = new NioEventLoopGroup(workerThreadFactory);
-	}
+    protected String getWorkerThreadName() {
+        return "nio-worker-";
+    }
+
+    protected void createWebEventGroup() {
+        webBossGroup = new NioEventLoopGroup(bossThreadFactory);
+        webWorkerGroup = new NioEventLoopGroup(workerThreadFactory);
+    }
+
+    protected void createAppEventGroup() {
+        appBossGroup = new NioEventLoopGroup(bossThreadFactory);
+        appWorkerGroup = new NioEventLoopGroup(workerThreadFactory);
+    }
 
 
-	public void bind() {
+    public void bind() {
 
-		if (appPort != null){
-			bindAppPort();
-		}
+        if (appPort != null) {
+            bindAppPort();
+        }
 
-		if (webPort != null){
-			bindWebPort();
-		}
-	}
+        if (webPort != null) {
+            bindWebPort();
+        }
+    }
 
-	public void destroy(EventLoopGroup bossGroup , EventLoopGroup workerGroup) {
-		if(bossGroup != null && !bossGroup.isShuttingDown() && !bossGroup.isShutdown() ) {
-			try {bossGroup.shutdownGracefully();}catch(Exception ignore) {}
-		}
+    public void destroy(EventLoopGroup bossGroup, EventLoopGroup workerGroup) {
+        if (bossGroup != null && !bossGroup.isShuttingDown() && !bossGroup.isShutdown()) {
+            try {
+                bossGroup.shutdownGracefully();
+            } catch (Exception ignore) {
+            }
+        }
 
-		if(workerGroup != null && !workerGroup.isShuttingDown() && !workerGroup.isShutdown() ) {
-			try {workerGroup.shutdownGracefully();}catch(Exception ignore) {}
-		}
-	}
+        if (workerGroup != null && !workerGroup.isShuttingDown() && !workerGroup.isShutdown()) {
+            try {
+                workerGroup.shutdownGracefully();
+            } catch (Exception ignore) {
+            }
+        }
+    }
 
     public void destroy() {
-    	this.destroy(appBossGroup,appWorkerGroup);
-		this.destroy(webBossGroup,webWorkerGroup);
-	}
+        this.destroy(appBossGroup, appWorkerGroup);
+        this.destroy(webBossGroup, webWorkerGroup);
+    }
 
-	protected void bindAppPort(){
-		createAppEventGroup();
-		ServerBootstrap bootstrap = createServerBootstrap(appBossGroup,appWorkerGroup);
-		bootstrap.childHandler(new ChannelInitializer<SocketChannel>() {
-			@Override
-			public void initChannel(SocketChannel ch){
-				ch.pipeline().addLast(new AppMessageDecoder());
-				ch.pipeline().addLast(new AppMessageEncoder());
-				ch.pipeline().addLast(loggingHandler);
-				ch.pipeline().addLast(new IdleStateHandler(readIdle.getSeconds(), writeIdle.getSeconds(), 0, TimeUnit.SECONDS));
-				ch.pipeline().addLast(CIMNioSocketAcceptor2.this);
-			}
-		});
+    protected void bindAppPort() {
+        createAppEventGroup();
+        ServerBootstrap bootstrap = createServerBootstrap(appBossGroup, appWorkerGroup);
+        bootstrap.childHandler(new ChannelInitializer<SocketChannel>() {
+            @Override
+            public void initChannel(SocketChannel ch) {
+                ch.pipeline().addLast(new AppMessageDecoder());
+                ch.pipeline().addLast(new AppMessageEncoder());
+                ch.pipeline().addLast(loggingHandler);
+                ch.pipeline().addLast(new IdleStateHandler(readIdle.getSeconds(), writeIdle.getSeconds(), 0, TimeUnit.SECONDS));
+                ch.pipeline().addLast(CIMNioSocketAcceptor2.this);
+            }
+        });
 
-		ChannelFuture channelFuture = bootstrap.bind(appPort).syncUninterruptibly();
-		channelFuture.channel().newSucceededFuture().addListener(future -> {
-			String logBanner = "\n\n" +
-					"* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n" +
-					"*                                                                                   *\n" +
-					"*                                                                                   *\n" +
-					"*                   App Socket Server started on port {}.                        *\n" +
-					"*                                                                                   *\n" +
-					"*                                                                                   *\n" +
-					"* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
-			LOGGER.info(logBanner, appPort);
-		});
-		channelFuture.channel().closeFuture().addListener(future -> this.destroy(appBossGroup,appWorkerGroup));
-	}
+        ChannelFuture channelFuture = bootstrap.bind(appPort).syncUninterruptibly();
+        channelFuture.channel().newSucceededFuture().addListener(future -> {
+            String logBanner = "\n\n" +
+                    "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n" +
+                    "*                                                                                   *\n" +
+                    "*                                                                                   *\n" +
+                    "*                   App Socket Server started on port {}.                        *\n" +
+                    "*                                                                                   *\n" +
+                    "*                                                                                   *\n" +
+                    "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
+            LOGGER.info(logBanner, appPort);
+        });
+        channelFuture.channel().closeFuture().addListener(future -> this.destroy(appBossGroup, appWorkerGroup));
+    }
 
-	protected void bindWebPort(){
-		createWebEventGroup();
-		ServerBootstrap bootstrap = createServerBootstrap(webBossGroup,webWorkerGroup);
-		bootstrap.childHandler(new ChannelInitializer<SocketChannel>() {
+    protected void bindWebPort() {
+        createWebEventGroup();
+        ServerBootstrap bootstrap = createServerBootstrap(webBossGroup, webWorkerGroup);
+        bootstrap.childHandler(new ChannelInitializer<SocketChannel>() {
 
-			@Override
-			public void initChannel(SocketChannel ch){
-				ch.pipeline().addLast(new HttpServerCodec());
-				ch.pipeline().addLast(new ChunkedWriteHandler());
-				ch.pipeline().addLast(new HttpObjectAggregator(65536));
-				ch.pipeline().addLast(new WebSocketServerProtocolHandler("/",false));
-				ch.pipeline().addLast(new WebMessageDecoder());
-				ch.pipeline().addLast(new WebMessageEncoder());
-				ch.pipeline().addLast(loggingHandler);
-				ch.pipeline().addLast(new IdleStateHandler(readIdle.getSeconds(), writeIdle.getSeconds(), 0, TimeUnit.SECONDS));
-				ch.pipeline().addLast(CIMNioSocketAcceptor2.this);
-			}
+            @Override
+            public void initChannel(SocketChannel ch) {
+                ch.pipeline().addLast(new HttpServerCodec());
+                ch.pipeline().addLast(new ChunkedWriteHandler());
+                ch.pipeline().addLast(new HttpObjectAggregator(65536));
+                ch.pipeline().addLast(new WebSocketServerProtocolHandler("/", false));
+                ch.pipeline().addLast(new WebMessageDecoder());
+                ch.pipeline().addLast(new WebMessageEncoder());
+                ch.pipeline().addLast(loggingHandler);
+                ch.pipeline().addLast(new IdleStateHandler(readIdle.getSeconds(), writeIdle.getSeconds(), 0, TimeUnit.SECONDS));
+                ch.pipeline().addLast(CIMNioSocketAcceptor2.this);
+            }
 
-		});
+        });
 
-		ChannelFuture channelFuture = bootstrap.bind(webPort).syncUninterruptibly();
-		channelFuture.channel().newSucceededFuture().addListener(future -> {
-			String logBanner = "\n\n" +
-					"* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n" +
-					"*                                                                                   *\n" +
-					"*                                                                                   *\n" +
-					"*                   Websocket Server started on port {}.                         *\n" +
-					"*                                                                                   *\n" +
-					"*                                                                                   *\n" +
-					"* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
-			LOGGER.info(logBanner, webPort);
-		});
-		channelFuture.channel().closeFuture().addListener(future -> this.destroy(webBossGroup,webWorkerGroup));
-	}
+        ChannelFuture channelFuture = bootstrap.bind(webPort).syncUninterruptibly();
+        channelFuture.channel().newSucceededFuture().addListener(future -> {
+            String logBanner = "\n\n" +
+                    "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n" +
+                    "*                                                                                   *\n" +
+                    "*                                                                                   *\n" +
+                    "*                   Websocket Server started on port {}.                         *\n" +
+                    "*                                                                                   *\n" +
+                    "*                                                                                   *\n" +
+                    "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
+            LOGGER.info(logBanner, webPort);
+        });
+        channelFuture.channel().closeFuture().addListener(future -> this.destroy(webBossGroup, webWorkerGroup));
+    }
 
-	protected ServerBootstrap createServerBootstrap(EventLoopGroup bossGroup,EventLoopGroup workerGroup){
-		ServerBootstrap bootstrap = new ServerBootstrap();
-		bootstrap.group(bossGroup, workerGroup);
-		bootstrap.childOption(ChannelOption.TCP_NODELAY, true);
-		bootstrap.childOption(ChannelOption.SO_KEEPALIVE, true);
-		bootstrap.channel(NioServerSocketChannel.class);
-		return bootstrap;
-	}
+    protected ServerBootstrap createServerBootstrap(EventLoopGroup bossGroup, EventLoopGroup workerGroup) {
+        ServerBootstrap bootstrap = new ServerBootstrap();
+        bootstrap.group(bossGroup, workerGroup);
+        bootstrap.childOption(ChannelOption.TCP_NODELAY, true);
+        bootstrap.childOption(ChannelOption.SO_KEEPALIVE, true);
+        bootstrap.channel(NioServerSocketChannel.class);
+        return bootstrap;
+    }
 
-	@Override
-	protected void channelRead0(ChannelHandlerContext ctx, SentBody body) {
-		/*
-		 * 有业务层去处理其他的sentBody
-		 */
-		outerRequestHandler.process(ctx.channel(), body);
-	}
+    @Override
+    protected void channelRead0(ChannelHandlerContext ctx, SentBody body) {
+        /*
+         * 有业务层去处理其他的sentBody
+         */
+        outerRequestHandler.process(ctx.channel(), body);
+    }
 
-	@Override
-	public void channelActive(ChannelHandlerContext ctx) {
-		ctx.channel().attr(ChannelAttr.ID).set(ctx.channel().id().asShortText());
-	}
+    @Override
+    public void channelActive(ChannelHandlerContext ctx) {
+        ctx.channel().attr(ChannelAttr.ID).set(ctx.channel().id().asShortText());
+    }
 
-	@Override
-	public void channelInactive(ChannelHandlerContext ctx) {
+    @Override
+    public void channelInactive(ChannelHandlerContext ctx) {
 
-		if (ctx.channel().attr(ChannelAttr.UID) == null){
-			return;
-		}
+        if (ctx.channel().attr(ChannelAttr.UID) == null) {
+            return;
+        }
 
-		SentBody body = new SentBody();
-		body.setKey(CIMConstant.CLIENT_CONNECT_CLOSED);
-		outerRequestHandler.process(ctx.channel(), body);
-	}
+        SentBody body = new SentBody();
+        body.setKey(CIMConstant.CLIENT_CONNECT_CLOSED);
+        outerRequestHandler.process(ctx.channel(), body);
+    }
 
-	@Override
-	public void userEventTriggered(ChannelHandlerContext ctx, Object evt){
+    @Override
+    public void userEventTriggered(ChannelHandlerContext ctx, Object evt) {
 
-		if (! (evt instanceof IdleStateEvent)){
-			return;
-		}
+        if (!(evt instanceof IdleStateEvent)) {
+            return;
+        }
 
-		IdleStateEvent idleEvent = (IdleStateEvent) evt;
+        IdleStateEvent idleEvent = (IdleStateEvent) evt;
 
-		String uid = ctx.channel().attr(ChannelAttr.UID).get();
+        String uid = ctx.channel().attr(ChannelAttr.UID).get();
 
-		/*
-		 * 关闭未认证的连接
-		 */
-		if (idleEvent.state() == IdleState.WRITER_IDLE && uid == null) {
-			ctx.close();
-			return;
-		}
+        /*
+         * 关闭未认证的连接
+         */
+        if (idleEvent.state() == IdleState.WRITER_IDLE && uid == null) {
+            ctx.close();
+            return;
+        }
 
-		/*
-		 * 已经认证的连接发送心跳请求
-		 */
-		if (idleEvent.state() == IdleState.WRITER_IDLE && uid != null) {
+        /*
+         * 已经认证的连接发送心跳请求
+         */
+        if (idleEvent.state() == IdleState.WRITER_IDLE && uid != null) {
 
-			Integer pingCount = ctx.channel().attr(ChannelAttr.PING_COUNT).get();
-			ctx.channel().attr(ChannelAttr.PING_COUNT).set(pingCount == null ? 1 : pingCount + 1);
+            Integer pingCount = ctx.channel().attr(ChannelAttr.PING_COUNT).get();
+            ctx.channel().attr(ChannelAttr.PING_COUNT).set(pingCount == null ? 1 : pingCount + 1);
 
-			ctx.channel().writeAndFlush(Ping.getInstance());
+            ctx.channel().writeAndFlush(Ping.getInstance());
 
-			return;
-		}
+            return;
+        }
 
-		/*
-		 * 如果心跳请求发出30秒内没收到响应，则关闭连接
-		 */
-		Integer pingCount = ctx.channel().attr(ChannelAttr.PING_COUNT).get();
-		if (idleEvent.state() == IdleState.READER_IDLE && pingCount != null && pingCount >= PONG_TIME_OUT_COUNT) {
-			ctx.close();
-			LOGGER.info("{} pong timeout.",ctx.channel());
-		}
-	}
+        /*
+         * 如果心跳请求发出30秒内没收到响应，则关闭连接
+         */
+        Integer pingCount = ctx.channel().attr(ChannelAttr.PING_COUNT).get();
+        if (idleEvent.state() == IdleState.READER_IDLE && pingCount != null && pingCount >= PONG_TIME_OUT_COUNT) {
+            ctx.close();
+            LOGGER.info("{} pong timeout.", ctx.channel());
+        }
+    }
 
-	@Override
-	public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
-		LOGGER.warn("EXCEPTION",cause);
-	}
+    @Override
+    public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
+        LOGGER.warn("EXCEPTION", cause);
+    }
 
-	protected EventLoopGroup getAppBossGroup() {
-		return appBossGroup;
-	}
+    protected EventLoopGroup getAppBossGroup() {
+        return appBossGroup;
+    }
 
-	protected EventLoopGroup getAppWorkerGroup() {
-		return appWorkerGroup;
-	}
+    protected EventLoopGroup getAppWorkerGroup() {
+        return appWorkerGroup;
+    }
 
-	protected EventLoopGroup getWebBossGroup() {
-		return webBossGroup;
-	}
+    protected EventLoopGroup getWebBossGroup() {
+        return webBossGroup;
+    }
 
-	protected EventLoopGroup getWebWorkerGroup() {
-		return webWorkerGroup;
-	}
+    protected EventLoopGroup getWebWorkerGroup() {
+        return webWorkerGroup;
+    }
 
-	public static class Builder{
+    public static class Builder {
 
-		private Integer appPort;
-		private Integer webPort;
-		private CIMRequestHandler outerRequestHandler;
+        private Integer appPort;
+        private Integer webPort;
+        private CIMRequestHandler outerRequestHandler;
 
-		public Builder setAppPort(Integer appPort) {
-			this.appPort = appPort;
-			return this;
-		}
+        public Builder setAppPort(Integer appPort) {
+            this.appPort = appPort;
+            return this;
+        }
 
-		public Builder setWebsocketPort(Integer port) {
-			this.webPort = port;
-			return this;
-		}
+        public Builder setWebsocketPort(Integer port) {
+            this.webPort = port;
+            return this;
+        }
 
-		/**
-		 * 设置应用层的sentBody处理handler
-		 */
-		public Builder setOuterRequestHandler(CIMRequestHandler outerRequestHandler) {
-			this.outerRequestHandler = outerRequestHandler;
-			return this;
-		}
+        /**
+         * 设置应用层的sentBody处理handler
+         */
+        public Builder setOuterRequestHandler(CIMRequestHandler outerRequestHandler) {
+            this.outerRequestHandler = outerRequestHandler;
+            return this;
+        }
 
-		public CIMNioSocketAcceptor2 build(){
-			return new CIMNioSocketAcceptor2(this);
-		}
+        public CIMNioSocketAcceptor2 build() {
+            return new CIMNioSocketAcceptor2(this);
+        }
 
-	}
+    }
 
 }

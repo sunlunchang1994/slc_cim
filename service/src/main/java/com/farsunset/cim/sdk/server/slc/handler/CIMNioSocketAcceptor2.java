@@ -90,15 +90,23 @@ public class CIMNioSocketAcceptor2 extends SimpleChannelInboundHandler<SentBody>
 
 		bossThreadFactory = r -> {
 			Thread thread = new Thread(r);
-			thread.setName("nio-boss-");
+			thread.setName(getBossThreadName());
 			return thread;
 		};
 		workerThreadFactory = r -> {
 			Thread thread = new Thread(r);
-			thread.setName("nio-worker-");
+			thread.setName(getWorkerThreadName());
 			return thread;
 		};
 
+	}
+
+	protected String getBossThreadName() {
+		return "nio-boss-";
+	}
+
+	protected String getWorkerThreadName() {
+		return "nio-worker-";
 	}
 
 	protected void createWebEventGroup(){
