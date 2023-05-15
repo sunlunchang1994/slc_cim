@@ -56,4 +56,48 @@ public class CimHexUtils {
         return bytes;
     }
 
+    /**
+     * 转为16进制字符串
+     *
+     * @param value int值
+     * @return 16进制字符串
+     * @since 4.4.1
+     */
+    public static String toHex(int value) {
+        return Integer.toHexString(value);
+    }
+
+    /**
+     * 16进制字符串转为int
+     *
+     * @param value 16进制字符串
+     * @return 16进制字符串int值
+     * @since 5.7.4
+     */
+    public static int hexToInt(String value) {
+        return Integer.parseInt(value, 16);
+    }
+
+    /**
+     * 转为16进制字符串
+     *
+     * @param value int值
+     * @return 16进制字符串
+     * @since 4.4.1
+     */
+    public static String toHex(long value) {
+        return Long.toHexString(value);
+    }
+
+    /**
+     * 16进制字符串转为long
+     *
+     * @param value 16进制字符串
+     * @return long值
+     * @since 5.7.4
+     */
+    public static long hexToLong(String value) {
+        return Long.parseLong(value, 16);
+    }
+
 }
