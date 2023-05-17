@@ -72,7 +72,7 @@ public class UdpCIMNioSocketAcceptor extends SimpleChannelInboundHandler<SentBod
     }
 
     protected String getBossThreadName() {
-        return "nio-boss-";
+        return "udp-nio-boss-";
     }
 
     protected void createAppEventGroup() {
