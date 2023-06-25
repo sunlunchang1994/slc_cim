@@ -39,11 +39,11 @@ import io.netty.handler.timeout.IdleStateHandler;
 @Sharable
 public class SlcUdpCIMNioSocketAcceptor extends UdpCIMNioSocketAcceptor {
 
-    private final boolean loadDeApp;
-    private final boolean loadIdle;
-    private final boolean usePlatformOptimization;
-    private final Map<String, ChannelHandler> appChannelHandlerMapByDeBefore;
-    private final Map<String, ChannelHandler> appChannelHandlerMapByDeAfter;
+    protected final boolean loadDeApp;
+    protected final boolean loadIdle;
+    protected final boolean usePlatformOptimization;
+    protected final Map<String, ChannelHandler> appChannelHandlerMapByDeBefore;
+    protected final Map<String, ChannelHandler> appChannelHandlerMapByDeAfter;
 
 
     public SlcUdpCIMNioSocketAcceptor(SlcBuilder builder) {

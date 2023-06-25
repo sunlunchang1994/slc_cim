@@ -45,13 +45,13 @@ import java.util.concurrent.TimeUnit;
 @Sharable
 public class SlcCIMNioSocketAcceptor extends CIMNioSocketAcceptor2 {
 
-    private final boolean loadDeApp;
-    private final boolean loadDeWeb;
-    private final boolean usePlatformOptimization;
-    private final Map<String, ChannelHandler> appChannelHandlerMapByDeBefore;
-    private final Map<String, ChannelHandler> appChannelHandlerMapByDeAfter;
-    private final Map<String, ChannelHandler> webChannelHandlerMapByDeBefore;
-    private final Map<String, ChannelHandler> webChannelHandlerMapByDeAfter;
+    protected final boolean loadDeApp;
+    protected final boolean loadDeWeb;
+    protected final boolean usePlatformOptimization;
+    protected final Map<String, ChannelHandler> appChannelHandlerMapByDeBefore;
+    protected final Map<String, ChannelHandler> appChannelHandlerMapByDeAfter;
+    protected final Map<String, ChannelHandler> webChannelHandlerMapByDeBefore;
+    protected final Map<String, ChannelHandler> webChannelHandlerMapByDeAfter;
 
     public SlcCIMNioSocketAcceptor(SlcBuilder builder) {
         super(builder);
