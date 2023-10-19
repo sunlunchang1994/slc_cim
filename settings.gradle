@@ -5,8 +5,8 @@ include 'dummy_android'
 
 include 'service_compat'
 
-include 'client'
-
 include 'service_lite'
-include 'service'
+
+include 'client_full'
+include 'service_full'
 
