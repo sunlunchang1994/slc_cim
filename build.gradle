@@ -13,17 +13,17 @@ repositories {
 ext {
     // Sdk and tools
     // Support library and architecture components support minSdk 14 and above.
-    versionCode = 4081
-    versionName = "4.0.8.1"
+    versionCode = 4110
+    versionName = "4.1.10"
 
     // App dependencies
     rxjava = '2.2.19'
     rxjavaFx = '2.2.2'
     gson = '2.8.6'
     commonsLang3 = '3.10'
-    protobufLite = '3.0.1'
-    protobufJava = '3.17.0'
-    netty = '4.1.65.Final'
+    protobufLite = '3.22.0'
+    protobufJava = '3.19.6'
+    netty = '4.1.119.Final'
     logback = '1.1.2'
     jacksonDatabind = '2.18.3'
 }

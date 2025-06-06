@@ -23,6 +23,9 @@ public abstract class Service extends Context {
         return 0;
     }
 
+    public void startForeground(int notificationId, Notification notification,int remoteMessaging) {
+        //啥也不做
+    }
     public void startForeground(int notificationId, Notification notification) {
         //啥也不做
     }

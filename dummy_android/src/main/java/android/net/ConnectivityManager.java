@@ -42,6 +42,10 @@ public class ConnectivityManager extends Service {
         public void onAvailable(Network networkInfo) {
         }
 
+        public void onLost(Network network) {
+
+        }
+
         public void onUnavailable() {
         }
 

@@ -4,7 +4,7 @@ import android.slc.cim.client.CIMPushCompatManager;
 import android.slc.cim.client.constant.CIMCompatConstant;
 
 import com.farsunset.cim.sdk.android.CIMEventBroadcastReceiver;
-import com.farsunset.cim.sdk.android.constant.CIMConstant;
+import com.farsunset.cim.sdk.android.constant.RequestKey;
 import com.farsunset.cim.sdk.android.model.ReplyBody;
 
 /**
@@ -33,7 +33,7 @@ public abstract class CIMEventBroadcastCompatReceiver extends CIMEventBroadcastR
     }
 
     private void handlerBindReply(ReplyBody body) {
-        if (CIMConstant.RequestKey.CLIENT_BIND.equals(body.getKey()) && CIMCompatConstant.Status.REPLY_CODE_SUCCEED.equals(body.getCode())) {
+        if (RequestKey.CLIENT_BIND.equals(body.getKey()) && CIMCompatConstant.Status.REPLY_CODE_SUCCEED.equals(body.getCode())) {
             onBindSucceed();
         }
     }

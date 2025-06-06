@@ -24,36 +24,36 @@ package com.farsunset.cim.sdk.android;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.Process;
-import com.farsunset.cim.sdk.android.logger.CIMLogger;
 import com.farsunset.cim.sdk.android.coder.ClientMessageDecoder;
 import com.farsunset.cim.sdk.android.coder.ClientMessageEncoder;
+import com.farsunset.cim.sdk.android.constant.BundleKey;
 import com.farsunset.cim.sdk.android.constant.CIMConstant;
+import com.farsunset.cim.sdk.android.constant.IntentAction;
+import com.farsunset.cim.sdk.android.logger.CIMLogger;
 import com.farsunset.cim.sdk.android.model.*;
 
 import java.io.IOException;
 import java.net.ConnectException;
 import java.net.InetSocketAddress;
 import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
 import java.nio.ByteBuffer;
 import java.nio.channels.SocketChannel;
 import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /*
  * 连接服务端管理，cim核心处理类，管理连接，以及消息处理
  */
-class CIMConnectorManager {
-
-    private static CIMConnectorManager manager;
+class CIMConnectManager {
 
     private static final int READ_BUFFER_SIZE = 2048;
 
     private static final int WRITE_BUFFER_SIZE = 1024;
 
-    private static final int CONNECT_TIME_OUT = 10 * 1000;
+    private static final int CONNECT_TIME_OUT = 5 * 1000;
 
     /*
      服务端在连接写空闲120秒的时候发送心跳请求给客户端，所以客户端在空闲150秒后都没有收到任何数据，则关闭链接，并重新创建
@@ -75,18 +75,12 @@ class CIMConnectorManager {
     private final ClientMessageEncoder messageEncoder = new ClientMessageEncoder();
     private final ClientMessageDecoder messageDecoder = new ClientMessageDecoder();
 
-    private CIMConnectorManager(Context context) {
+    private final Random random = new Random();
+
+    private final AtomicBoolean connecting = new AtomicBoolean(false);
+
+    public CIMConnectManager(Context context) {
         this.context = context;
-    }
-
-    public static synchronized CIMConnectorManager getManager(Context context) {
-
-        if (manager == null) {
-            manager = new CIMConnectorManager(context);
-        }
-
-        return manager;
-
     }
 
     public void connect(final String host, final int port) {
@@ -95,13 +89,13 @@ class CIMConnectorManager {
 
             Intent intent = new Intent();
             intent.setPackage(context.getPackageName());
-            intent.setAction(CIMConstant.IntentAction.ACTION_CONNECT_FAILED);
+            intent.setAction(IntentAction.ACTION_CONNECT_FAILED);
             context.sendBroadcast(intent);
 
             return;
         }
 
-        if (isConnected()) {
+        if (isConnected() || connecting.get()) {
             return;
         }
 
@@ -117,6 +111,8 @@ class CIMConnectorManager {
 
             try {
 
+                connecting.set(true);
+
                 socketChannel = SocketChannel.open();
                 socketChannel.configureBlocking(true);
                 socketChannel.socket().setTcpNoDelay(true);
@@ -127,6 +123,8 @@ class CIMConnectorManager {
                 socketChannel.socket().connect(new InetSocketAddress(host, port), CONNECT_TIME_OUT);
 
                 handleConnectedEvent();
+
+                connecting.set(false);
 
                 /*
                  *开始读取来自服务端的消息，先读取3个字节的消息头
@@ -140,10 +138,12 @@ class CIMConnectorManager {
                  */
                 close();
 
-            } catch (ConnectException | SocketTimeoutException ignore) {
-                handleConnectAbortedEvent();
-            } catch (IOException ignore) {
+            } catch (ConnectException | SocketTimeoutException | UnknownHostException exception) {
+                handleConnectFailedEvent(exception);
+            } catch (IOException exception) {
                 handleDisconnectedEvent();
+            }finally {
+                connecting.set(false);
             }
         });
     }
@@ -154,19 +154,14 @@ class CIMConnectorManager {
             return;
         }
 
-        try {
-            socketChannel.close();
-        } catch (IOException ignore) {
-        } finally {
-            this.onSessionClosed();
-        }
+        this.closeForce();
     }
 
     public boolean isConnected() {
         return socketChannel != null && socketChannel.isConnected();
     }
 
-    public void sendHeartbeat() {
+    public void pong() {
         send(Pong.getInstance());
     }
 
@@ -199,13 +194,22 @@ class CIMConnectorManager {
 
     }
 
+    private void closeForce(){
+        try {
+            socketChannel.close();
+        } catch (IOException ignore) {
+        } finally {
+            this.onSessionClosed();
+        }
+    }
+
 
     private void onSessionCreated() {
         LOGGER.sessionCreated(socketChannel);
 
         Intent intent = new Intent();
         intent.setPackage(context.getPackageName());
-        intent.setAction(CIMConstant.IntentAction.ACTION_CONNECT_FINISHED);
+        intent.setAction(IntentAction.ACTION_CONNECT_FINISHED);
         context.sendBroadcast(intent);
 
     }
@@ -218,7 +222,7 @@ class CIMConnectorManager {
 
         Intent intent = new Intent();
         intent.setPackage(context.getPackageName());
-        intent.setAction(CIMConstant.IntentAction.ACTION_CONNECTION_CLOSED);
+        intent.setAction(IntentAction.ACTION_CONNECTION_CLOSED);
         context.sendBroadcast(intent);
 
     }
@@ -237,7 +241,7 @@ class CIMConnectorManager {
 
             Intent intent = new Intent();
             intent.setPackage(context.getPackageName());
-            intent.setAction(CIMConstant.IntentAction.ACTION_MESSAGE_RECEIVED);
+            intent.setAction(IntentAction.ACTION_MESSAGE_RECEIVED);
             intent.putExtra(Message.class.getName(), (Message) obj);
             context.sendBroadcast(intent);
 
@@ -246,7 +250,7 @@ class CIMConnectorManager {
 
             Intent intent = new Intent();
             intent.setPackage(context.getPackageName());
-            intent.setAction(CIMConstant.IntentAction.ACTION_REPLY_RECEIVED);
+            intent.setAction(IntentAction.ACTION_REPLY_RECEIVED);
             intent.putExtra(ReplyBody.class.getName(), (ReplyBody) obj);
             context.sendBroadcast(intent);
         }
@@ -260,7 +264,7 @@ class CIMConnectorManager {
         if (message instanceof SentBody) {
             Intent intent = new Intent();
             intent.setPackage(context.getPackageName());
-            intent.setAction(CIMConstant.IntentAction.ACTION_SEND_FINISHED);
+            intent.setAction(IntentAction.ACTION_SEND_FINISHED);
             intent.putExtra(SentBody.class.getName(), (SentBody) message);
             context.sendBroadcast(intent);
         }
@@ -269,24 +273,36 @@ class CIMConnectorManager {
     private final Handler idleHandler = new Handler() {
         @Override
         public void handleMessage(android.os.Message m) {
-            workerExecutor.execute(() -> onSessionIdle());
+            workerExecutor.execute(CIMConnectManager.this::onSessionIdle);
         }
     };
 
     private void handleDisconnectedEvent() {
-        close();
+        closeForce();
     }
 
-    private void handleConnectAbortedEvent() {
+    private void handleConnectFailedEvent(Exception exception) {
 
-        long interval = CIMConstant.RECONNECT_INTERVAL_TIME - (5 * 1000 - new Random().nextInt(15 * 1000));
+        long retryAfter;
 
-        LOGGER.connectFailure(interval);
+        if (exception instanceof UnknownHostException){
+            /*
+             * 通常是网络由WIFI切换为移动网出现这个异常
+             */
+            retryAfter = 3000L;
+        }else {
+            /*
+             * 随机3-10秒后重连
+             */
+            retryAfter = 3000L + random.nextInt(7001) ;
+        }
+
+        LOGGER.connectFailure(retryAfter);
 
         Intent intent = new Intent();
         intent.setPackage(context.getPackageName());
-        intent.setAction(CIMConstant.IntentAction.ACTION_CONNECT_FAILED);
-        intent.putExtra("interval", interval);
+        intent.setAction(IntentAction.ACTION_CONNECT_FAILED);
+        intent.putExtra(BundleKey.KEY_RECONNECT_AFTER, retryAfter);
         context.sendBroadcast(intent);
 
     }

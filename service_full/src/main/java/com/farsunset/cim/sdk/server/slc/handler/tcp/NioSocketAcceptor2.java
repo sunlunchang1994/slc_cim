@@ -65,8 +65,8 @@ abstract public class NioSocketAcceptor2 extends BaseNioSocketAcceptor {
     private final EventLoopGroup bossGroup;
     private final EventLoopGroup workerGroup;
 
-    protected NioSocketAcceptor2(SocketConfig socketConfig) {
-        super(socketConfig);
+    protected NioSocketAcceptor2(SocketConfig socketConfig, boolean usePlatformOptimization) {
+        super(socketConfig, usePlatformOptimization);
 
         ThreadFactory bossThreadFactory = r -> {
             Thread thread = new Thread(r);

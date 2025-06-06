@@ -21,8 +21,7 @@
  */
 package com.farsunset.cim.sdk.android.model;
 
-import android.util.ArrayMap;
-import com.farsunset.cim.sdk.android.constant.CIMConstant;
+import com.farsunset.cim.sdk.android.constant.ProtobufType;
 import com.farsunset.cim.sdk.android.model.proto.SentBodyProto;
 
 import java.io.Serializable;
@@ -98,7 +97,7 @@ public class SentBody implements Serializable, BinaryBody {
 
     @Override
     public byte[] getByteArray() {
-        SentBodyProto.Model.Builder builder = SentBodyProto.Model.newBuilder();
+        SentBodyProto.SentModel.Builder builder = SentBodyProto.SentModel.newBuilder();
         builder.setKey(key);
         builder.setTimestamp(timestamp);
         if (!data.isEmpty()) {
@@ -109,7 +108,7 @@ public class SentBody implements Serializable, BinaryBody {
 
     @Override
     public byte getType() {
-        return CIMConstant.ProtobufType.SENT_BODY;
+        return ProtobufType.SENT_BODY;
     }
 
 }

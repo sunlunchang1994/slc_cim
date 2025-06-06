@@ -40,16 +40,14 @@ import java.util.concurrent.TimeUnit;
 public class AppSocketAcceptorPlus extends AppSocketAcceptor2 {
 
     protected final boolean loadDeHandler;
-    protected final boolean usePlatformOptimization;
     protected final Map<String, ChannelHandler> appChannelHandlerMapByDeBefore;
     protected final Map<String, ChannelHandler> appChannelHandlerMapByDeAfter;
     protected final Map<String, ChannelHandler> webChannelHandlerMapByDeBefore;
     protected final Map<String, ChannelHandler> webChannelHandlerMapByDeAfter;
 
     public AppSocketAcceptorPlus(SlcBuilder builder) {
-        super(builder.config);
+        super(builder.config, builder.isUsePlatformOptimization());
         this.loadDeHandler = builder.isLoadDeHandler();
-        this.usePlatformOptimization = builder.isUsePlatformOptimization();
         this.appChannelHandlerMapByDeBefore = builder.getAppChannelHandlerMapByDeBefore();
         this.appChannelHandlerMapByDeAfter = builder.getAppChannelHandlerMapByDeAfter();
         this.webChannelHandlerMapByDeBefore = builder.getWebChannelHandlerMapByDeBefore();
@@ -97,11 +95,6 @@ public class AppSocketAcceptorPlus extends AppSocketAcceptor2 {
             logger.info(logBanner, socketConfig.getPort());
         });
         channelFuture.channel().closeFuture().addListener(future -> this.destroy());
-    }
-
-    @Override
-    protected boolean isLinuxSystem() {
-        return usePlatformOptimization && super.isLinuxSystem();
     }
 
     public static class SlcBuilder extends SlcAcceptorBuilder<AppSocketAcceptorPlus> {

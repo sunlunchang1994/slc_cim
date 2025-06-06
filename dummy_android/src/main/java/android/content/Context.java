@@ -11,6 +11,7 @@ public class Context {
     public static final int MODE_PRIVATE = 0;
     public static final String CONNECTIVITY_SERVICE = "connectivity";
     public static final String NOTIFICATION_SERVICE = "notification";
+    public static final int RECEIVER_EXPORTED = 0x2;
     private String packageName;
     private PackageManager packageManager;
 
@@ -36,6 +37,10 @@ public class Context {
 
     public void setPackageName(String packageName) {
         this.packageName = packageName;
+    }
+
+    public Intent registerReceiver(BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int flag) {
+        return registerReceiver(broadcastReceiver, intentFilter);
     }
 
     public Intent registerReceiver(BroadcastReceiver broadcastReceiver, IntentFilter intentFilter) {

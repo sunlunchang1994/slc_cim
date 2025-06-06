@@ -2,7 +2,7 @@ syntax = "proto3";
 package com.farsunset.cim.sdk.android.model.proto;
 option java_outer_classname = "ReplyBodyProto";
 
-message Model {
+message ReplyModel {
     string key = 1;
     string code = 2;
     string message = 3;

@@ -41,16 +41,14 @@ public class UdpNioSocketAcceptorPlus extends UdpNioSocketAcceptor {
 
     protected final boolean loadDeHandler;
     protected final boolean loadIdle;
-    protected final boolean usePlatformOptimization;
     protected final Map<String, ChannelHandler> appChannelHandlerMapByDeBefore;
     protected final Map<String, ChannelHandler> appChannelHandlerMapByDeAfter;
 
 
     public UdpNioSocketAcceptorPlus(SlcBuilder builder) {
-        super(builder.config);
+        super(builder.config, builder.isUsePlatformOptimization());
         this.loadDeHandler = builder.isLoadDeHandler();
         this.loadIdle = builder.loadIdle;
-        this.usePlatformOptimization = builder.isUsePlatformOptimization();
         this.appChannelHandlerMapByDeBefore = builder.getAppChannelHandlerMapByDeBefore();
         this.appChannelHandlerMapByDeAfter = builder.getAppChannelHandlerMapByDeAfter();
     }
@@ -97,11 +95,6 @@ public class UdpNioSocketAcceptorPlus extends UdpNioSocketAcceptor {
             logger.info(logBanner, socketConfig.getPort());
         });
         channelFuture.channel().closeFuture().addListener(future -> this.destroy());
-    }
-
-    @Override
-    protected boolean isLinuxSystem() {
-        return usePlatformOptimization && super.isLinuxSystem();
     }
 
     public static class SlcBuilder extends SlcAcceptorBuilder<UdpNioSocketAcceptorPlus> {

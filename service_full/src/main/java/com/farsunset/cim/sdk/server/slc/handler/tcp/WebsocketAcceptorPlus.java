@@ -54,7 +54,7 @@ public class WebsocketAcceptorPlus extends WebsocketAcceptor2 {
     protected final Map<String, ChannelHandler> webChannelHandlerMapByDeAfter;
 
     public WebsocketAcceptorPlus(SlcBuilder builder) {
-        super(builder.config);
+        super(builder.config, builder.isUsePlatformOptimization());
         this.loadDeHandler = builder.isLoadDeHandler();
         this.usePlatformOptimization = builder.isUsePlatformOptimization();
         this.appChannelHandlerMapByDeBefore = builder.getAppChannelHandlerMapByDeBefore();
@@ -66,7 +66,7 @@ public class WebsocketAcceptorPlus extends WebsocketAcceptor2 {
     @Override
     public void bind() {
 
-        if (!config.isEnable()){
+        if (!config.isEnable()) {
             return;
         }
 
@@ -74,22 +74,22 @@ public class WebsocketAcceptorPlus extends WebsocketAcceptor2 {
         bootstrap.childHandler(new ChannelInitializer<SocketChannel>() {
 
             @Override
-            public void initChannel(SocketChannel ch){
+            public void initChannel(SocketChannel ch) {
                 ch.pipeline().addLast(blacklistHandler);
                 ch.pipeline().addLast(new HttpServerCodec());
                 ch.pipeline().addLast(new ChunkedWriteHandler());
                 ch.pipeline().addLast(new HttpObjectAggregator(4 * 1024));
                 ch.pipeline().addLast(authHandler);
-                ch.pipeline().addLast(new WebSocketServerProtocolHandler(config.getPath(),true));
+                ch.pipeline().addLast(new WebSocketServerProtocolHandler(config.getPath(), true));
                 for (Map.Entry<String, ChannelHandler> entry : webChannelHandlerMapByDeBefore.entrySet()) {
                     ch.pipeline().addLast(entry.getKey(), entry.getValue());
                 }
 
                 if (loadDeHandler) {
-                    if (config.getProtocol() == WebsocketProtocol.JSON){
+                    if (config.getProtocol() == WebsocketProtocol.JSON) {
                         ch.pipeline().addLast(new TextMessageDecoder());
                         ch.pipeline().addLast(new TextMessageEncoder());
-                    }else {
+                    } else {
                         ch.pipeline().addLast(new WebMessageDecoder());
                         ch.pipeline().addLast(new WebMessageEncoder());
                     }
@@ -98,7 +98,7 @@ public class WebsocketAcceptorPlus extends WebsocketAcceptor2 {
                     ch.pipeline().addLast(entry.getKey(), entry.getValue());
                 }
                 ch.pipeline().addLast(new IdleStateHandler(config.getReadIdle().getSeconds(), config.getWriteIdle().getSeconds(), 0, TimeUnit.SECONDS));
-                ch.pipeline().addLast(socketConfig.getLoggingHandler() == null ? defaultLoggingHandler : socketConfig.getLoggingHandler() );
+                ch.pipeline().addLast(socketConfig.getLoggingHandler() == null ? defaultLoggingHandler : socketConfig.getLoggingHandler());
                 ch.pipeline().addLast(WebsocketAcceptorPlus.this);
                 ch.pipeline().addLast(illegalRequestHandler);
             }
@@ -107,22 +107,17 @@ public class WebsocketAcceptorPlus extends WebsocketAcceptor2 {
 
         ChannelFuture channelFuture = bootstrap.bind(config.getPort()).syncUninterruptibly();
         channelFuture.channel().newSucceededFuture().addListener(future -> {
-            if (config.getProtocol() == WebsocketProtocol.JSON){
+            if (config.getProtocol() == WebsocketProtocol.JSON) {
                 logger.info(JSON_BANNER, config.getPort());
             }
-            if (config.getProtocol() == WebsocketProtocol.PROTOBUF){
+            if (config.getProtocol() == WebsocketProtocol.PROTOBUF) {
                 logger.info(PROTOBUF_BANNER, config.getPort());
             }
         });
         channelFuture.channel().closeFuture().addListener(future -> this.destroy());
     }
 
-    @Override
-    protected boolean isLinuxSystem() {
-        return usePlatformOptimization && super.isLinuxSystem();
-    }
-
-    public static class SlcBuilder  extends SlcAcceptorBuilder<WebsocketAcceptorPlus> {
+    public static class SlcBuilder extends SlcAcceptorBuilder<WebsocketAcceptorPlus> {
         private WebsocketConfig config;
 
         public SlcBuilder setConfig(WebsocketConfig config) {

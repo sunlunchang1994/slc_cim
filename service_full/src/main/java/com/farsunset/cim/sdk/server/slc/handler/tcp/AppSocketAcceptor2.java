@@ -42,47 +42,47 @@ import java.util.concurrent.TimeUnit;
 public class AppSocketAcceptor2 extends NioSocketAcceptor2 {
 
 
-	public AppSocketAcceptor2(SocketConfig config){
-		super(config);
-	}
+    public AppSocketAcceptor2(SocketConfig config, boolean usePlatformOptimization) {
+        super(config, usePlatformOptimization);
+    }
 
 
-	/**
-	 * bind基于tlv协议的socket端口
-	 */
-	@Override
-	public void bind(){
+    /**
+     * bind基于tlv协议的socket端口
+     */
+    @Override
+    public void bind() {
 
-		if (!socketConfig.isEnable()){
-			return;
-		}
+        if (!socketConfig.isEnable()) {
+            return;
+        }
 
-		ServerBootstrap bootstrap = createServerBootstrap();
-		bootstrap.childHandler(new ChannelInitializer<SocketChannel>() {
-			@Override
-			public void initChannel(SocketChannel ch){
-				ch.pipeline().addLast(blacklistHandler);
-				ch.pipeline().addLast(new AppMessageDecoder());
-				ch.pipeline().addLast(new AppMessageEncoder());
-				ch.pipeline().addLast(socketConfig.getLoggingHandler() == null ? defaultLoggingHandler : socketConfig.getLoggingHandler() );
-				ch.pipeline().addLast(new IdleStateHandler(socketConfig.getReadIdle().getSeconds(), socketConfig.getWriteIdle().getSeconds(), 0, TimeUnit.SECONDS));
-				ch.pipeline().addLast(AppSocketAcceptor2.this);
-			}
-		});
+        ServerBootstrap bootstrap = createServerBootstrap();
+        bootstrap.childHandler(new ChannelInitializer<SocketChannel>() {
+            @Override
+            public void initChannel(SocketChannel ch) {
+                ch.pipeline().addLast(blacklistHandler);
+                ch.pipeline().addLast(new AppMessageDecoder());
+                ch.pipeline().addLast(new AppMessageEncoder());
+                ch.pipeline().addLast(socketConfig.getLoggingHandler() == null ? defaultLoggingHandler : socketConfig.getLoggingHandler());
+                ch.pipeline().addLast(new IdleStateHandler(socketConfig.getReadIdle().getSeconds(), socketConfig.getWriteIdle().getSeconds(), 0, TimeUnit.SECONDS));
+                ch.pipeline().addLast(AppSocketAcceptor2.this);
+            }
+        });
 
-		ChannelFuture channelFuture = bootstrap.bind(socketConfig.getPort()).syncUninterruptibly();
-		channelFuture.channel().newSucceededFuture().addListener(future -> {
-			String logBanner = "\n\n" +
-					"* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n" +
-					"*                                                                                   *\n" +
-					"*                                                                                   *\n" +
-					"*                   App Socket Server started on port {}.                        *\n" +
-					"*                                                                                   *\n" +
-					"*                                                                                   *\n" +
-					"* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
-			logger.info(logBanner, socketConfig.getPort());
-		});
-		channelFuture.channel().closeFuture().addListener(future -> this.destroy());
-	}
+        ChannelFuture channelFuture = bootstrap.bind(socketConfig.getPort()).syncUninterruptibly();
+        channelFuture.channel().newSucceededFuture().addListener(future -> {
+            String logBanner = "\n\n" +
+                    "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n" +
+                    "*                                                                                   *\n" +
+                    "*                                                                                   *\n" +
+                    "*                   App Socket Server started on port {}.                        *\n" +
+                    "*                                                                                   *\n" +
+                    "*                                                                                   *\n" +
+                    "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
+            logger.info(logBanner, socketConfig.getPort());
+        });
+        channelFuture.channel().closeFuture().addListener(future -> this.destroy());
+    }
 
 }

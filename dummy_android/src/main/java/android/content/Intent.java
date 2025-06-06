@@ -13,14 +13,17 @@ import java.util.Map;
  * @date 2022/03/29 上午 11:19
  */
 public class Intent {
+    public static final String ACTION_BOOT_COMPLETED = "android.intent.action.ACTION_BOOT_COMPLETED";
     public static final String ACTION_POWER_CONNECTED = "android.intent.action.ACTION_POWER_CONNECTED";
     public static final String ACTION_POWER_DISCONNECTED = "android.intent.action.ACTION_POWER_DISCONNECTED";
     public static final String ACTION_USER_PRESENT = "android.intent.action.USER_PRESENT";
     public static final String ACTION_MAIN = "android.intent.action.MAIN";
+    public static final int FLAG_ACTIVITY_BROUGHT_TO_FRONT = 0x00400000;
     private String mAction;
     private String mPackage;
     private ComponentName mComponent;
     private Map<String, Object> mExtras;
+    private int mFlags;
 
     public Intent() {
 
@@ -410,4 +413,17 @@ public class Intent {
         return this;
     }
 
+    public @NonNull Intent setFlags(int flags) {
+        mFlags = flags;
+        return this;
+    }
+
+    public @NonNull Intent addFlags(int flags) {
+        mFlags |= flags;
+        return this;
+    }
+
+    public void removeFlags(int flags) {
+        mFlags &= ~flags;
+    }
 }

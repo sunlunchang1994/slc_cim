@@ -8,10 +8,11 @@ version '1.0-SNAPSHOT'
 repositories {
     maven { url "https://maven.aliyun.com/repository/google" }
     maven { url "https://maven.aliyun.com/repository/public" }
+    mavenCentral()
 }
 
 dependencies {
     api fileTree(dir: "libs", include: ["*.jar", "*.aar"])
-    api "com.google.protobuf:protobuf-lite:$protobufLite"
+    api "com.google.protobuf:protobuf-javalite:$protobufLite"
     compileOnly project(':dummy_android')
 }

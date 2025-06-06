@@ -27,8 +27,8 @@ public class UdpNioSocketAcceptor extends BaseNioSocketAcceptor {
 
     private final EventLoopGroup bossGroup;
 
-    protected UdpNioSocketAcceptor(SocketConfig socketConfig) {
-        super(socketConfig);
+    protected UdpNioSocketAcceptor(SocketConfig socketConfig, boolean usePlatformOptimization) {
+        super(socketConfig, usePlatformOptimization);
 
         ThreadFactory bossThreadFactory = r -> {
             Thread thread = new Thread(r);

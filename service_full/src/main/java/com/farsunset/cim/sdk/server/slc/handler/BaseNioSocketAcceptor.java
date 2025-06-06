@@ -46,9 +46,13 @@ abstract public class BaseNioSocketAcceptor extends SimpleChannelInboundHandler<
 
     protected final BlacklistHandler blacklistHandler;
 
-    protected BaseNioSocketAcceptor(SocketConfig socketConfig) {
+    protected final boolean usePlatformOptimization;
+
+    protected BaseNioSocketAcceptor(SocketConfig socketConfig, boolean usePlatformOptimization) {
 
         this.socketConfig = socketConfig;
+
+        this.usePlatformOptimization = usePlatformOptimization;
 
         this.blacklistHandler = new BlacklistHandler(socketConfig.getBlacklistPredicate());
     }
@@ -138,7 +142,10 @@ abstract public class BaseNioSocketAcceptor extends SimpleChannelInboundHandler<
         }
     }
 
-    protected boolean isLinuxSystem() {
+    protected final boolean isLinuxSystem() {
+        if (!usePlatformOptimization) {
+            return false;
+        }
         String osName = System.getProperty("os.name").toLowerCase();
         return osName.contains("linux");
     }

@@ -49,82 +49,82 @@ import java.util.concurrent.TimeUnit;
 @ChannelHandler.Sharable
 public class WebsocketAcceptor2 extends NioSocketAcceptor2 {
 
-	protected static final String JSON_BANNER = "\n\n" +
-			"* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n" +
-			"*                                                                                   *\n" +
-			"*                                                                                   *\n" +
-			"*              Websocket Server started on port {} for [JSON] mode.              *\n" +
-			"*                                                                                   *\n" +
-			"*                                                                                   *\n" +
-			"* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
+    protected static final String JSON_BANNER = "\n\n" +
+            "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n" +
+            "*                                                                                   *\n" +
+            "*                                                                                   *\n" +
+            "*              Websocket Server started on port {} for [JSON] mode.              *\n" +
+            "*                                                                                   *\n" +
+            "*                                                                                   *\n" +
+            "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
 
-	protected static final String PROTOBUF_BANNER = "\n\n" +
-			"* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n" +
-			"*                                                                                   *\n" +
-			"*                                                                                   *\n" +
-			"*             Websocket Server started on port {} for [PROTOBUF] mode.           *\n" +
-			"*                                                                                   *\n" +
-			"*                                                                                   *\n" +
-			"* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
+    protected static final String PROTOBUF_BANNER = "\n\n" +
+            "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n" +
+            "*                                                                                   *\n" +
+            "*                                                                                   *\n" +
+            "*             Websocket Server started on port {} for [PROTOBUF] mode.           *\n" +
+            "*                                                                                   *\n" +
+            "*                                                                                   *\n" +
+            "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n";
 
-	protected final WebsocketConfig config;
+    protected final WebsocketConfig config;
 
-	protected final AuthHandler authHandler;
+    protected final AuthHandler authHandler;
 
-	protected final ChannelHandler illegalRequestHandler = new IllegalRequestHandler();
+    protected final ChannelHandler illegalRequestHandler = new IllegalRequestHandler();
 
-	public WebsocketAcceptor2(WebsocketConfig config){
-		super(config);
-		this.config = config;
-		this.authHandler = new AuthHandler(config.getAuthPredicate());
-	}
+    public WebsocketAcceptor2(WebsocketConfig config, boolean usePlatformOptimization) {
+        super(config, usePlatformOptimization);
+        this.config = config;
+        this.authHandler = new AuthHandler(config.getAuthPredicate());
+    }
 
-	/**
-	 * bind基于websocket协议的socket端口
-	 */
-	@Override
-	public void bind(){
+    /**
+     * bind基于websocket协议的socket端口
+     */
+    @Override
+    public void bind() {
 
-		if (!config.isEnable()){
-			return;
-		}
+        if (!config.isEnable()) {
+            return;
+        }
 
-		ServerBootstrap bootstrap = createServerBootstrap();
-		bootstrap.childHandler(new ChannelInitializer<SocketChannel>() {
+        ServerBootstrap bootstrap = createServerBootstrap();
+        bootstrap.childHandler(new ChannelInitializer<SocketChannel>() {
 
-			@Override
-			public void initChannel(SocketChannel ch){
-				ch.pipeline().addLast(blacklistHandler);
-				ch.pipeline().addLast(new HttpServerCodec());
-				ch.pipeline().addLast(new ChunkedWriteHandler());
-				ch.pipeline().addLast(new HttpObjectAggregator(4 * 1024));
-				ch.pipeline().addLast(authHandler);
-				ch.pipeline().addLast(new WebSocketServerProtocolHandler(config.getPath(),true));
-				if (config.getProtocol() == WebsocketProtocol.JSON){
-					ch.pipeline().addLast(new TextMessageDecoder());
-					ch.pipeline().addLast(new TextMessageEncoder());
-				}else {
-					ch.pipeline().addLast(new WebMessageDecoder());
-					ch.pipeline().addLast(new WebMessageEncoder());
-				}
-				ch.pipeline().addLast(new IdleStateHandler(config.getReadIdle().getSeconds(), config.getWriteIdle().getSeconds(), 0, TimeUnit.SECONDS));
-				ch.pipeline().addLast(socketConfig.getLoggingHandler() == null ? defaultLoggingHandler : socketConfig.getLoggingHandler() );
-				ch.pipeline().addLast(WebsocketAcceptor2.this);
-				ch.pipeline().addLast(illegalRequestHandler);
-			}
+            @Override
+            public void initChannel(SocketChannel ch) {
+                ch.pipeline().addLast(blacklistHandler);
+                ch.pipeline().addLast(new HttpServerCodec());
+                ch.pipeline().addLast(new ChunkedWriteHandler());
+                ch.pipeline().addLast(new HttpObjectAggregator(4 * 1024));
+                ch.pipeline().addLast(authHandler);
+                ch.pipeline().addLast(new WebSocketServerProtocolHandler(config.getPath(), true));
+                if (config.getProtocol() == WebsocketProtocol.JSON) {
+                    ch.pipeline().addLast(new TextMessageDecoder());
+                    ch.pipeline().addLast(new TextMessageEncoder());
+                } else {
+                    ch.pipeline().addLast(new WebMessageDecoder());
+                    ch.pipeline().addLast(new WebMessageEncoder());
+                }
+                ch.pipeline().addLast(new IdleStateHandler(config.getReadIdle().getSeconds(), config.getWriteIdle().getSeconds(), 0, TimeUnit.SECONDS));
+                ch.pipeline().addLast(socketConfig.getLoggingHandler() == null ? defaultLoggingHandler : socketConfig.getLoggingHandler());
+                ch.pipeline().addLast(WebsocketAcceptor2.this);
+                ch.pipeline().addLast(illegalRequestHandler);
+            }
 
-		});
+        });
 
-		ChannelFuture channelFuture = bootstrap.bind(config.getPort()).syncUninterruptibly();
-		channelFuture.channel().newSucceededFuture().addListener(future -> {
-			if (config.getProtocol() == WebsocketProtocol.JSON){
-				logger.info(JSON_BANNER, config.getPort());
-			}
-			if (config.getProtocol() == WebsocketProtocol.PROTOBUF){
-				logger.info(PROTOBUF_BANNER, config.getPort());
-			}
-		});
-		channelFuture.channel().closeFuture().addListener(future -> this.destroy());
-	}
+        ChannelFuture channelFuture = bootstrap.bind(config.getPort()).syncUninterruptibly();
+        channelFuture.channel().newSucceededFuture().addListener(future -> {
+            if (config.getProtocol() == WebsocketProtocol.JSON) {
+                logger.info(JSON_BANNER, config.getPort());
+            }
+            if (config.getProtocol() == WebsocketProtocol.PROTOBUF) {
+                logger.info(PROTOBUF_BANNER, config.getPort());
+            }
+        });
+        channelFuture.channel().closeFuture().addListener(future -> this.destroy());
+    }
 
 }

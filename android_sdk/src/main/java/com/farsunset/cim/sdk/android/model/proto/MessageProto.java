@@ -8,99 +8,115 @@ public final class MessageProto {
   public static void registerAllExtensions(
       com.google.protobuf.ExtensionRegistryLite registry) {
   }
-  public interface ModelOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:com.farsunset.cim.sdk.android.model.proto.Model)
+  public interface MessageModelOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:com.farsunset.cim.sdk.android.model.proto.MessageModel)
       com.google.protobuf.MessageLiteOrBuilder {
 
     /**
-     * <code>optional int64 id = 1;</code>
+     * <code>int64 id = 1;</code>
+     * @return The id.
      */
     long getId();
 
     /**
-     * <code>optional string action = 2;</code>
+     * <code>string action = 2;</code>
+     * @return The action.
      */
     String getAction();
     /**
-     * <code>optional string action = 2;</code>
+     * <code>string action = 2;</code>
+     * @return The bytes for action.
      */
     com.google.protobuf.ByteString
         getActionBytes();
 
     /**
-     * <code>optional string content = 3;</code>
+     * <code>string content = 3;</code>
+     * @return The content.
      */
     String getContent();
     /**
-     * <code>optional string content = 3;</code>
+     * <code>string content = 3;</code>
+     * @return The bytes for content.
      */
     com.google.protobuf.ByteString
         getContentBytes();
 
     /**
-     * <code>optional string sender = 4;</code>
+     * <code>string sender = 4;</code>
+     * @return The sender.
      */
     String getSender();
     /**
-     * <code>optional string sender = 4;</code>
+     * <code>string sender = 4;</code>
+     * @return The bytes for sender.
      */
     com.google.protobuf.ByteString
         getSenderBytes();
 
     /**
-     * <code>optional string receiver = 5;</code>
+     * <code>string receiver = 5;</code>
+     * @return The receiver.
      */
     String getReceiver();
     /**
-     * <code>optional string receiver = 5;</code>
+     * <code>string receiver = 5;</code>
+     * @return The bytes for receiver.
      */
     com.google.protobuf.ByteString
         getReceiverBytes();
 
     /**
-     * <code>optional string extra = 6;</code>
+     * <code>string extra = 6;</code>
+     * @return The extra.
      */
     String getExtra();
     /**
-     * <code>optional string extra = 6;</code>
+     * <code>string extra = 6;</code>
+     * @return The bytes for extra.
      */
     com.google.protobuf.ByteString
         getExtraBytes();
 
     /**
-     * <code>optional string title = 7;</code>
+     * <code>string title = 7;</code>
+     * @return The title.
      */
     String getTitle();
     /**
-     * <code>optional string title = 7;</code>
+     * <code>string title = 7;</code>
+     * @return The bytes for title.
      */
     com.google.protobuf.ByteString
         getTitleBytes();
 
     /**
-     * <code>optional string format = 8;</code>
+     * <code>string format = 8;</code>
+     * @return The format.
      */
     String getFormat();
     /**
-     * <code>optional string format = 8;</code>
+     * <code>string format = 8;</code>
+     * @return The bytes for format.
      */
     com.google.protobuf.ByteString
         getFormatBytes();
 
     /**
-     * <code>optional int64 timestamp = 9;</code>
+     * <code>int64 timestamp = 9;</code>
+     * @return The timestamp.
      */
     long getTimestamp();
   }
   /**
-   * Protobuf type {@code com.farsunset.cim.sdk.android.model.proto.Model}
+   * Protobuf type {@code com.farsunset.cim.sdk.android.model.proto.MessageModel}
    */
-  public  static final class Model extends
+  public  static final class MessageModel extends
       com.google.protobuf.GeneratedMessageLite<
-          Model, Model.Builder> implements
-      // @@protoc_insertion_point(message_implements:com.farsunset.cim.sdk.android.model.proto.Model)
-      ModelOrBuilder {
-    private Model() {
+          MessageModel, MessageModel.Builder> implements
+      // @@protoc_insertion_point(message_implements:com.farsunset.cim.sdk.android.model.proto.MessageModel)
+      MessageModelOrBuilder {
+    private MessageModel() {
       action_ = "";
       content_ = "";
       sender_ = "";
@@ -112,20 +128,23 @@ public final class MessageProto {
     public static final int ID_FIELD_NUMBER = 1;
     private long id_;
     /**
-     * <code>optional int64 id = 1;</code>
+     * <code>int64 id = 1;</code>
+     * @return The id.
      */
+    @Override
     public long getId() {
       return id_;
     }
     /**
-     * <code>optional int64 id = 1;</code>
+     * <code>int64 id = 1;</code>
+     * @param value The id to set.
      */
     private void setId(long value) {
       
       id_ = value;
     }
     /**
-     * <code>optional int64 id = 1;</code>
+     * <code>int64 id = 1;</code>
      */
     private void clearId() {
       
@@ -135,478 +154,425 @@ public final class MessageProto {
     public static final int ACTION_FIELD_NUMBER = 2;
     private String action_;
     /**
-     * <code>optional string action = 2;</code>
+     * <code>string action = 2;</code>
+     * @return The action.
      */
+    @Override
     public String getAction() {
       return action_;
     }
     /**
-     * <code>optional string action = 2;</code>
+     * <code>string action = 2;</code>
+     * @return The bytes for action.
      */
+    @Override
     public com.google.protobuf.ByteString
         getActionBytes() {
       return com.google.protobuf.ByteString.copyFromUtf8(action_);
     }
     /**
-     * <code>optional string action = 2;</code>
+     * <code>string action = 2;</code>
+     * @param value The action to set.
      */
     private void setAction(
         String value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
+      Class<?> valueClass = value.getClass();
   
       action_ = value;
     }
     /**
-     * <code>optional string action = 2;</code>
+     * <code>string action = 2;</code>
      */
     private void clearAction() {
       
       action_ = getDefaultInstance().getAction();
     }
     /**
-     * <code>optional string action = 2;</code>
+     * <code>string action = 2;</code>
+     * @param value The bytes for action to set.
      */
     private void setActionBytes(
         com.google.protobuf.ByteString value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-      
+      checkByteStringIsUtf8(value);
       action_ = value.toStringUtf8();
+      
     }
 
     public static final int CONTENT_FIELD_NUMBER = 3;
     private String content_;
     /**
-     * <code>optional string content = 3;</code>
+     * <code>string content = 3;</code>
+     * @return The content.
      */
+    @Override
     public String getContent() {
       return content_;
     }
     /**
-     * <code>optional string content = 3;</code>
+     * <code>string content = 3;</code>
+     * @return The bytes for content.
      */
+    @Override
     public com.google.protobuf.ByteString
         getContentBytes() {
       return com.google.protobuf.ByteString.copyFromUtf8(content_);
     }
     /**
-     * <code>optional string content = 3;</code>
+     * <code>string content = 3;</code>
+     * @param value The content to set.
      */
     private void setContent(
         String value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
+      Class<?> valueClass = value.getClass();
   
       content_ = value;
     }
     /**
-     * <code>optional string content = 3;</code>
+     * <code>string content = 3;</code>
      */
     private void clearContent() {
       
       content_ = getDefaultInstance().getContent();
     }
     /**
-     * <code>optional string content = 3;</code>
+     * <code>string content = 3;</code>
+     * @param value The bytes for content to set.
      */
     private void setContentBytes(
         com.google.protobuf.ByteString value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-      
+      checkByteStringIsUtf8(value);
       content_ = value.toStringUtf8();
+      
     }
 
     public static final int SENDER_FIELD_NUMBER = 4;
     private String sender_;
     /**
-     * <code>optional string sender = 4;</code>
+     * <code>string sender = 4;</code>
+     * @return The sender.
      */
+    @Override
     public String getSender() {
       return sender_;
     }
     /**
-     * <code>optional string sender = 4;</code>
+     * <code>string sender = 4;</code>
+     * @return The bytes for sender.
      */
+    @Override
     public com.google.protobuf.ByteString
         getSenderBytes() {
       return com.google.protobuf.ByteString.copyFromUtf8(sender_);
     }
     /**
-     * <code>optional string sender = 4;</code>
+     * <code>string sender = 4;</code>
+     * @param value The sender to set.
      */
     private void setSender(
         String value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
+      Class<?> valueClass = value.getClass();
   
       sender_ = value;
     }
     /**
-     * <code>optional string sender = 4;</code>
+     * <code>string sender = 4;</code>
      */
     private void clearSender() {
       
       sender_ = getDefaultInstance().getSender();
     }
     /**
-     * <code>optional string sender = 4;</code>
+     * <code>string sender = 4;</code>
+     * @param value The bytes for sender to set.
      */
     private void setSenderBytes(
         com.google.protobuf.ByteString value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-      
+      checkByteStringIsUtf8(value);
       sender_ = value.toStringUtf8();
+      
     }
 
     public static final int RECEIVER_FIELD_NUMBER = 5;
     private String receiver_;
     /**
-     * <code>optional string receiver = 5;</code>
+     * <code>string receiver = 5;</code>
+     * @return The receiver.
      */
+    @Override
     public String getReceiver() {
       return receiver_;
     }
     /**
-     * <code>optional string receiver = 5;</code>
+     * <code>string receiver = 5;</code>
+     * @return The bytes for receiver.
      */
+    @Override
     public com.google.protobuf.ByteString
         getReceiverBytes() {
       return com.google.protobuf.ByteString.copyFromUtf8(receiver_);
     }
     /**
-     * <code>optional string receiver = 5;</code>
+     * <code>string receiver = 5;</code>
+     * @param value The receiver to set.
      */
     private void setReceiver(
         String value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
+      Class<?> valueClass = value.getClass();
   
       receiver_ = value;
     }
     /**
-     * <code>optional string receiver = 5;</code>
+     * <code>string receiver = 5;</code>
      */
     private void clearReceiver() {
       
       receiver_ = getDefaultInstance().getReceiver();
     }
     /**
-     * <code>optional string receiver = 5;</code>
+     * <code>string receiver = 5;</code>
+     * @param value The bytes for receiver to set.
      */
     private void setReceiverBytes(
         com.google.protobuf.ByteString value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-      
+      checkByteStringIsUtf8(value);
       receiver_ = value.toStringUtf8();
+      
     }
 
     public static final int EXTRA_FIELD_NUMBER = 6;
     private String extra_;
     /**
-     * <code>optional string extra = 6;</code>
+     * <code>string extra = 6;</code>
+     * @return The extra.
      */
+    @Override
     public String getExtra() {
       return extra_;
     }
     /**
-     * <code>optional string extra = 6;</code>
+     * <code>string extra = 6;</code>
+     * @return The bytes for extra.
      */
+    @Override
     public com.google.protobuf.ByteString
         getExtraBytes() {
       return com.google.protobuf.ByteString.copyFromUtf8(extra_);
     }
     /**
-     * <code>optional string extra = 6;</code>
+     * <code>string extra = 6;</code>
+     * @param value The extra to set.
      */
     private void setExtra(
         String value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
+      Class<?> valueClass = value.getClass();
   
       extra_ = value;
     }
     /**
-     * <code>optional string extra = 6;</code>
+     * <code>string extra = 6;</code>
      */
     private void clearExtra() {
       
       extra_ = getDefaultInstance().getExtra();
     }
     /**
-     * <code>optional string extra = 6;</code>
+     * <code>string extra = 6;</code>
+     * @param value The bytes for extra to set.
      */
     private void setExtraBytes(
         com.google.protobuf.ByteString value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-      
+      checkByteStringIsUtf8(value);
       extra_ = value.toStringUtf8();
+      
     }
 
     public static final int TITLE_FIELD_NUMBER = 7;
     private String title_;
     /**
-     * <code>optional string title = 7;</code>
+     * <code>string title = 7;</code>
+     * @return The title.
      */
+    @Override
     public String getTitle() {
       return title_;
     }
     /**
-     * <code>optional string title = 7;</code>
+     * <code>string title = 7;</code>
+     * @return The bytes for title.
      */
+    @Override
     public com.google.protobuf.ByteString
         getTitleBytes() {
       return com.google.protobuf.ByteString.copyFromUtf8(title_);
     }
     /**
-     * <code>optional string title = 7;</code>
+     * <code>string title = 7;</code>
+     * @param value The title to set.
      */
     private void setTitle(
         String value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
+      Class<?> valueClass = value.getClass();
   
       title_ = value;
     }
     /**
-     * <code>optional string title = 7;</code>
+     * <code>string title = 7;</code>
      */
     private void clearTitle() {
       
       title_ = getDefaultInstance().getTitle();
     }
     /**
-     * <code>optional string title = 7;</code>
+     * <code>string title = 7;</code>
+     * @param value The bytes for title to set.
      */
     private void setTitleBytes(
         com.google.protobuf.ByteString value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-      
+      checkByteStringIsUtf8(value);
       title_ = value.toStringUtf8();
+      
     }
 
     public static final int FORMAT_FIELD_NUMBER = 8;
     private String format_;
     /**
-     * <code>optional string format = 8;</code>
+     * <code>string format = 8;</code>
+     * @return The format.
      */
+    @Override
     public String getFormat() {
       return format_;
     }
     /**
-     * <code>optional string format = 8;</code>
+     * <code>string format = 8;</code>
+     * @return The bytes for format.
      */
+    @Override
     public com.google.protobuf.ByteString
         getFormatBytes() {
       return com.google.protobuf.ByteString.copyFromUtf8(format_);
     }
     /**
-     * <code>optional string format = 8;</code>
+     * <code>string format = 8;</code>
+     * @param value The format to set.
      */
     private void setFormat(
         String value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
+      Class<?> valueClass = value.getClass();
   
       format_ = value;
     }
     /**
-     * <code>optional string format = 8;</code>
+     * <code>string format = 8;</code>
      */
     private void clearFormat() {
       
       format_ = getDefaultInstance().getFormat();
     }
     /**
-     * <code>optional string format = 8;</code>
+     * <code>string format = 8;</code>
+     * @param value The bytes for format to set.
      */
     private void setFormatBytes(
         com.google.protobuf.ByteString value) {
-      if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-      
+      checkByteStringIsUtf8(value);
       format_ = value.toStringUtf8();
+      
     }
 
     public static final int TIMESTAMP_FIELD_NUMBER = 9;
     private long timestamp_;
     /**
-     * <code>optional int64 timestamp = 9;</code>
+     * <code>int64 timestamp = 9;</code>
+     * @return The timestamp.
      */
+    @Override
     public long getTimestamp() {
       return timestamp_;
     }
     /**
-     * <code>optional int64 timestamp = 9;</code>
+     * <code>int64 timestamp = 9;</code>
+     * @param value The timestamp to set.
      */
     private void setTimestamp(long value) {
       
       timestamp_ = value;
     }
     /**
-     * <code>optional int64 timestamp = 9;</code>
+     * <code>int64 timestamp = 9;</code>
      */
     private void clearTimestamp() {
       
       timestamp_ = 0L;
     }
 
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      if (id_ != 0L) {
-        output.writeInt64(1, id_);
-      }
-      if (!action_.isEmpty()) {
-        output.writeString(2, getAction());
-      }
-      if (!content_.isEmpty()) {
-        output.writeString(3, getContent());
-      }
-      if (!sender_.isEmpty()) {
-        output.writeString(4, getSender());
-      }
-      if (!receiver_.isEmpty()) {
-        output.writeString(5, getReceiver());
-      }
-      if (!extra_.isEmpty()) {
-        output.writeString(6, getExtra());
-      }
-      if (!title_.isEmpty()) {
-        output.writeString(7, getTitle());
-      }
-      if (!format_.isEmpty()) {
-        output.writeString(8, getFormat());
-      }
-      if (timestamp_ != 0L) {
-        output.writeInt64(9, timestamp_);
-      }
+    public static MessageModel parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
     }
-
-    public int getSerializedSize() {
-      int size = memoizedSerializedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (id_ != 0L) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(1, id_);
-      }
-      if (!action_.isEmpty()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeStringSize(2, getAction());
-      }
-      if (!content_.isEmpty()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeStringSize(3, getContent());
-      }
-      if (!sender_.isEmpty()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeStringSize(4, getSender());
-      }
-      if (!receiver_.isEmpty()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeStringSize(5, getReceiver());
-      }
-      if (!extra_.isEmpty()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeStringSize(6, getExtra());
-      }
-      if (!title_.isEmpty()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeStringSize(7, getTitle());
-      }
-      if (!format_.isEmpty()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeStringSize(8, getFormat());
-      }
-      if (timestamp_ != 0L) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeInt64Size(9, timestamp_);
-      }
-      memoizedSerializedSize = size;
-      return size;
+    public static MessageModel parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
     }
-
-    public static Model parseFrom(
+    public static MessageModel parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return com.google.protobuf.GeneratedMessageLite.parseFrom(
           DEFAULT_INSTANCE, data);
     }
-    public static Model parseFrom(
+    public static MessageModel parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return com.google.protobuf.GeneratedMessageLite.parseFrom(
           DEFAULT_INSTANCE, data, extensionRegistry);
     }
-    public static Model parseFrom(byte[] data)
+    public static MessageModel parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return com.google.protobuf.GeneratedMessageLite.parseFrom(
           DEFAULT_INSTANCE, data);
     }
-    public static Model parseFrom(
+    public static MessageModel parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return com.google.protobuf.GeneratedMessageLite.parseFrom(
           DEFAULT_INSTANCE, data, extensionRegistry);
     }
-    public static Model parseFrom(java.io.InputStream input)
+    public static MessageModel parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageLite.parseFrom(
           DEFAULT_INSTANCE, input);
     }
-    public static Model parseFrom(
+    public static MessageModel parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageLite.parseFrom(
           DEFAULT_INSTANCE, input, extensionRegistry);
     }
-    public static Model parseDelimitedFrom(java.io.InputStream input)
+    public static MessageModel parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return parseDelimitedFrom(DEFAULT_INSTANCE, input);
     }
-    public static Model parseDelimitedFrom(
+    public static MessageModel parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
     }
-    public static Model parseFrom(
+    public static MessageModel parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageLite.parseFrom(
           DEFAULT_INSTANCE, input);
     }
-    public static Model parseFrom(
+    public static MessageModel parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -615,34 +581,38 @@ public final class MessageProto {
     }
 
     public static Builder newBuilder() {
-      return DEFAULT_INSTANCE.toBuilder();
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
     }
-    public static Builder newBuilder(Model prototype) {
-      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    public static Builder newBuilder(MessageModel prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
     /**
-     * Protobuf type {@code com.farsunset.cim.sdk.android.model.proto.Model}
+     * Protobuf type {@code com.farsunset.cim.sdk.android.model.proto.MessageModel}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessageLite.Builder<
-          Model, Builder> implements
-        // @@protoc_insertion_point(builder_implements:com.farsunset.cim.sdk.android.model.proto.Model)
-        ModelOrBuilder {
-      // Construct using com.farsunset.cim.sdk.android.model.proto.MessageProto.Model.newBuilder()
+          MessageModel, Builder> implements
+        // @@protoc_insertion_point(builder_implements:com.farsunset.cim.sdk.android.model.proto.MessageModel)
+        MessageModelOrBuilder {
+      // Construct using com.farsunset.cim.sdk.android.model.proto.MessageProto.MessageModel.newBuilder()
       private Builder() {
         super(DEFAULT_INSTANCE);
       }
 
 
       /**
-       * <code>optional int64 id = 1;</code>
+       * <code>int64 id = 1;</code>
+       * @return The id.
        */
+      @Override
       public long getId() {
         return instance.getId();
       }
       /**
-       * <code>optional int64 id = 1;</code>
+       * <code>int64 id = 1;</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
        */
       public Builder setId(long value) {
         copyOnWrite();
@@ -650,7 +620,8 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional int64 id = 1;</code>
+       * <code>int64 id = 1;</code>
+       * @return This builder for chaining.
        */
       public Builder clearId() {
         copyOnWrite();
@@ -659,20 +630,26 @@ public final class MessageProto {
       }
 
       /**
-       * <code>optional string action = 2;</code>
+       * <code>string action = 2;</code>
+       * @return The action.
        */
+      @Override
       public String getAction() {
         return instance.getAction();
       }
       /**
-       * <code>optional string action = 2;</code>
+       * <code>string action = 2;</code>
+       * @return The bytes for action.
        */
+      @Override
       public com.google.protobuf.ByteString
           getActionBytes() {
         return instance.getActionBytes();
       }
       /**
-       * <code>optional string action = 2;</code>
+       * <code>string action = 2;</code>
+       * @param value The action to set.
+       * @return This builder for chaining.
        */
       public Builder setAction(
           String value) {
@@ -681,7 +658,8 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string action = 2;</code>
+       * <code>string action = 2;</code>
+       * @return This builder for chaining.
        */
       public Builder clearAction() {
         copyOnWrite();
@@ -689,7 +667,9 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string action = 2;</code>
+       * <code>string action = 2;</code>
+       * @param value The bytes for action to set.
+       * @return This builder for chaining.
        */
       public Builder setActionBytes(
           com.google.protobuf.ByteString value) {
@@ -699,20 +679,26 @@ public final class MessageProto {
       }
 
       /**
-       * <code>optional string content = 3;</code>
+       * <code>string content = 3;</code>
+       * @return The content.
        */
+      @Override
       public String getContent() {
         return instance.getContent();
       }
       /**
-       * <code>optional string content = 3;</code>
+       * <code>string content = 3;</code>
+       * @return The bytes for content.
        */
+      @Override
       public com.google.protobuf.ByteString
           getContentBytes() {
         return instance.getContentBytes();
       }
       /**
-       * <code>optional string content = 3;</code>
+       * <code>string content = 3;</code>
+       * @param value The content to set.
+       * @return This builder for chaining.
        */
       public Builder setContent(
           String value) {
@@ -721,7 +707,8 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string content = 3;</code>
+       * <code>string content = 3;</code>
+       * @return This builder for chaining.
        */
       public Builder clearContent() {
         copyOnWrite();
@@ -729,7 +716,9 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string content = 3;</code>
+       * <code>string content = 3;</code>
+       * @param value The bytes for content to set.
+       * @return This builder for chaining.
        */
       public Builder setContentBytes(
           com.google.protobuf.ByteString value) {
@@ -739,20 +728,26 @@ public final class MessageProto {
       }
 
       /**
-       * <code>optional string sender = 4;</code>
+       * <code>string sender = 4;</code>
+       * @return The sender.
        */
+      @Override
       public String getSender() {
         return instance.getSender();
       }
       /**
-       * <code>optional string sender = 4;</code>
+       * <code>string sender = 4;</code>
+       * @return The bytes for sender.
        */
+      @Override
       public com.google.protobuf.ByteString
           getSenderBytes() {
         return instance.getSenderBytes();
       }
       /**
-       * <code>optional string sender = 4;</code>
+       * <code>string sender = 4;</code>
+       * @param value The sender to set.
+       * @return This builder for chaining.
        */
       public Builder setSender(
           String value) {
@@ -761,7 +756,8 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string sender = 4;</code>
+       * <code>string sender = 4;</code>
+       * @return This builder for chaining.
        */
       public Builder clearSender() {
         copyOnWrite();
@@ -769,7 +765,9 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string sender = 4;</code>
+       * <code>string sender = 4;</code>
+       * @param value The bytes for sender to set.
+       * @return This builder for chaining.
        */
       public Builder setSenderBytes(
           com.google.protobuf.ByteString value) {
@@ -779,20 +777,26 @@ public final class MessageProto {
       }
 
       /**
-       * <code>optional string receiver = 5;</code>
+       * <code>string receiver = 5;</code>
+       * @return The receiver.
        */
+      @Override
       public String getReceiver() {
         return instance.getReceiver();
       }
       /**
-       * <code>optional string receiver = 5;</code>
+       * <code>string receiver = 5;</code>
+       * @return The bytes for receiver.
        */
+      @Override
       public com.google.protobuf.ByteString
           getReceiverBytes() {
         return instance.getReceiverBytes();
       }
       /**
-       * <code>optional string receiver = 5;</code>
+       * <code>string receiver = 5;</code>
+       * @param value The receiver to set.
+       * @return This builder for chaining.
        */
       public Builder setReceiver(
           String value) {
@@ -801,7 +805,8 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string receiver = 5;</code>
+       * <code>string receiver = 5;</code>
+       * @return This builder for chaining.
        */
       public Builder clearReceiver() {
         copyOnWrite();
@@ -809,7 +814,9 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string receiver = 5;</code>
+       * <code>string receiver = 5;</code>
+       * @param value The bytes for receiver to set.
+       * @return This builder for chaining.
        */
       public Builder setReceiverBytes(
           com.google.protobuf.ByteString value) {
@@ -819,20 +826,26 @@ public final class MessageProto {
       }
 
       /**
-       * <code>optional string extra = 6;</code>
+       * <code>string extra = 6;</code>
+       * @return The extra.
        */
+      @Override
       public String getExtra() {
         return instance.getExtra();
       }
       /**
-       * <code>optional string extra = 6;</code>
+       * <code>string extra = 6;</code>
+       * @return The bytes for extra.
        */
+      @Override
       public com.google.protobuf.ByteString
           getExtraBytes() {
         return instance.getExtraBytes();
       }
       /**
-       * <code>optional string extra = 6;</code>
+       * <code>string extra = 6;</code>
+       * @param value The extra to set.
+       * @return This builder for chaining.
        */
       public Builder setExtra(
           String value) {
@@ -841,7 +854,8 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string extra = 6;</code>
+       * <code>string extra = 6;</code>
+       * @return This builder for chaining.
        */
       public Builder clearExtra() {
         copyOnWrite();
@@ -849,7 +863,9 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string extra = 6;</code>
+       * <code>string extra = 6;</code>
+       * @param value The bytes for extra to set.
+       * @return This builder for chaining.
        */
       public Builder setExtraBytes(
           com.google.protobuf.ByteString value) {
@@ -859,20 +875,26 @@ public final class MessageProto {
       }
 
       /**
-       * <code>optional string title = 7;</code>
+       * <code>string title = 7;</code>
+       * @return The title.
        */
+      @Override
       public String getTitle() {
         return instance.getTitle();
       }
       /**
-       * <code>optional string title = 7;</code>
+       * <code>string title = 7;</code>
+       * @return The bytes for title.
        */
+      @Override
       public com.google.protobuf.ByteString
           getTitleBytes() {
         return instance.getTitleBytes();
       }
       /**
-       * <code>optional string title = 7;</code>
+       * <code>string title = 7;</code>
+       * @param value The title to set.
+       * @return This builder for chaining.
        */
       public Builder setTitle(
           String value) {
@@ -881,7 +903,8 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string title = 7;</code>
+       * <code>string title = 7;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTitle() {
         copyOnWrite();
@@ -889,7 +912,9 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string title = 7;</code>
+       * <code>string title = 7;</code>
+       * @param value The bytes for title to set.
+       * @return This builder for chaining.
        */
       public Builder setTitleBytes(
           com.google.protobuf.ByteString value) {
@@ -899,20 +924,26 @@ public final class MessageProto {
       }
 
       /**
-       * <code>optional string format = 8;</code>
+       * <code>string format = 8;</code>
+       * @return The format.
        */
+      @Override
       public String getFormat() {
         return instance.getFormat();
       }
       /**
-       * <code>optional string format = 8;</code>
+       * <code>string format = 8;</code>
+       * @return The bytes for format.
        */
+      @Override
       public com.google.protobuf.ByteString
           getFormatBytes() {
         return instance.getFormatBytes();
       }
       /**
-       * <code>optional string format = 8;</code>
+       * <code>string format = 8;</code>
+       * @param value The format to set.
+       * @return This builder for chaining.
        */
       public Builder setFormat(
           String value) {
@@ -921,7 +952,8 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string format = 8;</code>
+       * <code>string format = 8;</code>
+       * @return This builder for chaining.
        */
       public Builder clearFormat() {
         copyOnWrite();
@@ -929,7 +961,9 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional string format = 8;</code>
+       * <code>string format = 8;</code>
+       * @param value The bytes for format to set.
+       * @return This builder for chaining.
        */
       public Builder setFormatBytes(
           com.google.protobuf.ByteString value) {
@@ -939,13 +973,17 @@ public final class MessageProto {
       }
 
       /**
-       * <code>optional int64 timestamp = 9;</code>
+       * <code>int64 timestamp = 9;</code>
+       * @return The timestamp.
        */
+      @Override
       public long getTimestamp() {
         return instance.getTimestamp();
       }
       /**
-       * <code>optional int64 timestamp = 9;</code>
+       * <code>int64 timestamp = 9;</code>
+       * @param value The timestamp to set.
+       * @return This builder for chaining.
        */
       public Builder setTimestamp(long value) {
         copyOnWrite();
@@ -953,7 +991,8 @@ public final class MessageProto {
         return this;
       }
       /**
-       * <code>optional int64 timestamp = 9;</code>
+       * <code>int64 timestamp = 9;</code>
+       * @return This builder for chaining.
        */
       public Builder clearTimestamp() {
         copyOnWrite();
@@ -961,163 +1000,85 @@ public final class MessageProto {
         return this;
       }
 
-      // @@protoc_insertion_point(builder_scope:com.farsunset.cim.sdk.android.model.proto.Model)
+      // @@protoc_insertion_point(builder_scope:com.farsunset.cim.sdk.android.model.proto.MessageModel)
     }
+    @Override
+    @SuppressWarnings({"unchecked", "fallthrough"})
     protected final Object dynamicMethod(
         MethodToInvoke method,
         Object arg0, Object arg1) {
       switch (method) {
         case NEW_MUTABLE_INSTANCE: {
-          return new Model();
-        }
-        case IS_INITIALIZED: {
-          return DEFAULT_INSTANCE;
-        }
-        case MAKE_IMMUTABLE: {
-          return null;
+          return new MessageModel();
         }
         case NEW_BUILDER: {
           return new Builder();
         }
-        case VISIT: {
-          Visitor visitor = (Visitor) arg0;
-          Model other = (Model) arg1;
-          id_ = visitor.visitLong(id_ != 0L, id_,
-              other.id_ != 0L, other.id_);
-          action_ = visitor.visitString(!action_.isEmpty(), action_,
-              !other.action_.isEmpty(), other.action_);
-          content_ = visitor.visitString(!content_.isEmpty(), content_,
-              !other.content_.isEmpty(), other.content_);
-          sender_ = visitor.visitString(!sender_.isEmpty(), sender_,
-              !other.sender_.isEmpty(), other.sender_);
-          receiver_ = visitor.visitString(!receiver_.isEmpty(), receiver_,
-              !other.receiver_.isEmpty(), other.receiver_);
-          extra_ = visitor.visitString(!extra_.isEmpty(), extra_,
-              !other.extra_.isEmpty(), other.extra_);
-          title_ = visitor.visitString(!title_.isEmpty(), title_,
-              !other.title_.isEmpty(), other.title_);
-          format_ = visitor.visitString(!format_.isEmpty(), format_,
-              !other.format_.isEmpty(), other.format_);
-          timestamp_ = visitor.visitLong(timestamp_ != 0L, timestamp_,
-              other.timestamp_ != 0L, other.timestamp_);
-          if (visitor == MergeFromVisitor
-              .INSTANCE) {
-          }
-          return this;
+        case BUILD_MESSAGE_INFO: {
+            Object[] objects = new Object[] {
+              "id_",
+              "action_",
+              "content_",
+              "sender_",
+              "receiver_",
+              "extra_",
+              "title_",
+              "format_",
+              "timestamp_",
+            };
+            String info =
+                "\u0000\t\u0000\u0000\u0001\t\t\u0000\u0000\u0000\u0001\u0002\u0002\u0208\u0003\u0208" +
+                "\u0004\u0208\u0005\u0208\u0006\u0208\u0007\u0208\b\u0208\t\u0002";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
-        case MERGE_FROM_STREAM: {
-          com.google.protobuf.CodedInputStream input =
-              (com.google.protobuf.CodedInputStream) arg0;
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry =
-              (com.google.protobuf.ExtensionRegistryLite) arg1;
-          try {
-            boolean done = false;
-            while (!done) {
-              int tag = input.readTag();
-              switch (tag) {
-                case 0:
-                  done = true;
-                  break;
-                default: {
-                  if (!input.skipField(tag)) {
-                    done = true;
-                  }
-                  break;
-                }
-                case 8: {
-
-                  id_ = input.readInt64();
-                  break;
-                }
-                case 18: {
-                  String s = input.readStringRequireUtf8();
-
-                  action_ = s;
-                  break;
-                }
-                case 26: {
-                  String s = input.readStringRequireUtf8();
-
-                  content_ = s;
-                  break;
-                }
-                case 34: {
-                  String s = input.readStringRequireUtf8();
-
-                  sender_ = s;
-                  break;
-                }
-                case 42: {
-                  String s = input.readStringRequireUtf8();
-
-                  receiver_ = s;
-                  break;
-                }
-                case 50: {
-                  String s = input.readStringRequireUtf8();
-
-                  extra_ = s;
-                  break;
-                }
-                case 58: {
-                  String s = input.readStringRequireUtf8();
-
-                  title_ = s;
-                  break;
-                }
-                case 66: {
-                  String s = input.readStringRequireUtf8();
-
-                  format_ = s;
-                  break;
-                }
-                case 72: {
-
-                  timestamp_ = input.readInt64();
-                  break;
-                }
-              }
-            }
-          } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-            throw new RuntimeException(e.setUnfinishedMessage(this));
-          } catch (java.io.IOException e) {
-            throw new RuntimeException(
-                new com.google.protobuf.InvalidProtocolBufferException(
-                    e.getMessage()).setUnfinishedMessage(this));
-          } finally {
-          }
-        }
+        // fall through
         case GET_DEFAULT_INSTANCE: {
           return DEFAULT_INSTANCE;
         }
         case GET_PARSER: {
-          if (PARSER == null) {    synchronized (Model.class) {
-              if (PARSER == null) {
-                PARSER = new DefaultInstanceBasedParser(DEFAULT_INSTANCE);
+          com.google.protobuf.Parser<MessageModel> parser = PARSER;
+          if (parser == null) {
+            synchronized (MessageModel.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<MessageModel>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
               }
             }
           }
-          return PARSER;
-        }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
       }
       throw new UnsupportedOperationException();
     }
 
 
-    // @@protoc_insertion_point(class_scope:com.farsunset.cim.sdk.android.model.proto.Model)
-    private static final Model DEFAULT_INSTANCE;
+    // @@protoc_insertion_point(class_scope:com.farsunset.cim.sdk.android.model.proto.MessageModel)
+    private static final MessageModel DEFAULT_INSTANCE;
     static {
-      DEFAULT_INSTANCE = new Model();
-      DEFAULT_INSTANCE.makeImmutable();
+      MessageModel defaultInstance = new MessageModel();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        MessageModel.class, defaultInstance);
     }
 
-    public static Model getDefaultInstance() {
+    public static MessageModel getDefaultInstance() {
       return DEFAULT_INSTANCE;
     }
 
-    private static volatile com.google.protobuf.Parser<Model> PARSER;
+    private static volatile com.google.protobuf.Parser<MessageModel> PARSER;
 
-    public static com.google.protobuf.Parser<Model> parser() {
+    public static com.google.protobuf.Parser<MessageModel> parser() {
       return DEFAULT_INSTANCE.getParserForType();
     }
   }
