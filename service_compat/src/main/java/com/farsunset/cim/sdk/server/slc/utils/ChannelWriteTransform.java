@@ -1,7 +1,7 @@
 package com.farsunset.cim.sdk.server.slc.utils;
 
-import com.farsunset.cim.sdk.server.model.Message;
-import com.farsunset.cim.sdk.server.model.Ping;
+import com.farsunset.cim.model.Message;
+import com.farsunset.cim.model.Ping;
 import com.farsunset.cim.sdk.server.slc.constant.SlcCIMConstant;
 import com.farsunset.cim.sdk.server.slc.constant.SlcChannelAttr;
 import io.netty.channel.Channel;

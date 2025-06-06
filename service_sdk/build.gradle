@@ -15,4 +15,5 @@ dependencies {
     api "io.netty:netty-all:$netty"
     api "ch.qos.logback:logback-classic:$logback"
     api "com.google.protobuf:protobuf-java:$protobufJava"
+    api "com.fasterxml.jackson.core:jackson-databind:$jacksonDatabind"
 }

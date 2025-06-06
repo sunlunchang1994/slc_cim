@@ -1,8 +1,8 @@
 package com.farsunset.cim.sdk.server.slc.coder;
 
-import com.farsunset.cim.sdk.server.constant.ChannelAttr;
-import com.farsunset.cim.sdk.server.model.Pong;
-import com.farsunset.cim.sdk.server.model.SentBody;
+import com.farsunset.cim.constant.ChannelAttr;
+import com.farsunset.cim.model.Pong;
+import com.farsunset.cim.model.SentBody;
 import com.farsunset.cim.sdk.server.slc.constant.SlcCIMConstant;
 import com.farsunset.cim.sdk.server.slc.constant.SlcChannelAttr;
 import com.farsunset.cim.sdk.server.slc.utils.ChannelWriteTransform;
@@ -45,13 +45,13 @@ public class TextMessageDecoderDelegate {
             body = CimGsonUtils.fromJson(text, SentBody.class);
         } catch (JsonSyntaxException e) {
             body = new SentBody();
-            body.put("content", text);
-            body.put("sender", ctx.channel().id().asShortText());
+            body.getData().put("content", text);
+            body.getData().put("sender", ctx.channel().id().asShortText());
         }
         String writeType = body.get(SlcChannelAttr.WRITE_TYPE.name());
         if (writeType == null || writeType.length() == 0) {
             //如果没有给出明确的写入类型 则直接设定为json
-            body.put(SlcChannelAttr.WRITE_TYPE.name(), ChannelWriteTransform.KEY_JSON);
+            body.getData().put(SlcChannelAttr.WRITE_TYPE.name(), ChannelWriteTransform.KEY_JSON);
         }
         if (body.getKey() == null || body.getKey().length() == 0) {
             body.setKey(SlcCIMConstant.HANDLER_LOSE_WAY);

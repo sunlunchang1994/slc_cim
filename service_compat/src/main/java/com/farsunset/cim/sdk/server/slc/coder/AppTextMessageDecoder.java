@@ -21,7 +21,7 @@
  */
 package com.farsunset.cim.sdk.server.slc.coder;
 
-import com.farsunset.cim.sdk.server.constant.ChannelAttr;
+import com.farsunset.cim.constant.ChannelAttr;
 import com.farsunset.cim.sdk.server.slc.constant.SlcCIMConstant;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandler;

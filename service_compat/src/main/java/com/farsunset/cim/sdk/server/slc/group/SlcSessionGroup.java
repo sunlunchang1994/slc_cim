@@ -1,9 +1,8 @@
 package com.farsunset.cim.sdk.server.slc.group;
 
-
-import com.farsunset.cim.sdk.server.constant.ChannelAttr;
-import com.farsunset.cim.sdk.server.group.SessionGroup;
-import com.farsunset.cim.sdk.server.model.Message;
+import com.farsunset.cim.constant.ChannelAttr;
+import com.farsunset.cim.group.SessionGroup;
+import com.farsunset.cim.model.Message;
 import com.farsunset.cim.sdk.server.slc.utils.ChannelWriteTransform;
 import io.netty.channel.Channel;
 

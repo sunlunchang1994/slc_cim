@@ -1,6 +1,6 @@
 package com.farsunset.cim.sdk.server.slc.coder;
 
-import com.farsunset.cim.sdk.server.constant.ChannelAttr;
+import com.farsunset.cim.constant.ChannelAttr;
 import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.handler.codec.MessageToMessageDecoder;

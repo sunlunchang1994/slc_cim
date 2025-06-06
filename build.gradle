@@ -25,4 +25,5 @@ ext {
     protobufJava = '3.17.0'
     netty = '4.1.65.Final'
     logback = '1.1.2'
+    jacksonDatabind = '2.18.3'
 }
